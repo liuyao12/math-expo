@@ -96,3 +96,44 @@ jobs:
             }
             await github.request('POST /repos/{owner}/{repo}/pages/deployments/{deployment_id}/cancel', target);
             throw new Error('Pages publication did not finish within ten minutes.');
+
+
+      - name: Verify the deployed collection
+        timeout-minutes: 4
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          node --input-type=module <<'JS'
+          import {readFileSync} from 'node:fs';
+          import {createHash} from 'node:crypto';
+          const base = new URL(process.env.PAGES_URL);
+          const catalogue = JSON.parse(readFileSync('dist/papers/catalog.json', 'utf8'));
+          const paths = ['', 'papers/', 'textbooks/', 'stacks/', 'papers/catalog.json', 'papers/mark.svg',
+            ...catalogue.works.map(work => 'papers/' + work.id + '/')];
+          const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+          const queue = [...new Set(paths)];
+          let checked = 0;
+          await Promise.all(Array.from({length: 6}, async () => {
+            while (queue.length) {
+              const route = queue.shift();
+              const file = 'dist/' + route + (route === '' || route.endsWith('/') ? 'index.html' : '');
+              const expected = digest(readFileSync(file));
+              const url = new URL(route, base);
+              url.searchParams.set('deployment', process.env.GITHUB_SHA);
+              let verified = false;
+              for (let attempt = 0; attempt < 12; attempt++) {
+                try {
+                  const response = await fetch(url, {signal: AbortSignal.timeout(20000), cache: 'no-store'});
+                  if (response.ok && digest(Buffer.from(await response.arrayBuffer())) === expected) {
+                    verified = true;
+                    break;
+                  }
+                } catch {}
+                await new Promise(resolve => setTimeout(resolve, 5000));
+              }
+              if (!verified) throw new Error('Live content does not match the validated build: ' + url.pathname);
+              checked++;
+            }
+          }));
+          console.log('Verified ' + checked + ' deployed pages and resources against the validated build at ' + base.href);
+          JS
