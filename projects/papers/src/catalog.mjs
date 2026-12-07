@@ -1,3 +1,4 @@
+import {weyl1913Work,weyl1913Bibliography,weyl1913Citations,weyl1913People} from './weyl-1913.mjs';
 import {weilWorks,weilPeople,weilConcepts,weilBibliography,weilCitations,weilExternalReferences} from './weil-catalog.mjs';
 import {rhStatusNote} from './riemann-hypothesis-status.mjs';
 import {littlewoodWork,littlewoodPeople,conceptsLittlewood} from './littlewood-1914.mjs';
@@ -50,6 +51,7 @@ worksPoincare.find(w=>w.id==='poincare-1902-surfaces').citationChecked='26 Octob
 // A work record exists independently of whether we have edited its text.
 // Titles are our English renderings; original titles identify the source edition.
 export const works = [
+  weyl1913Work,
   littlewoodWork,
   ...weilWorks,
   ...representationWorks,
@@ -76,7 +78,7 @@ export const works = [
     title: 'Foundations for a general theory of functions of a complex variable',
     originalTitle: 'Grundlagen für eine allgemeine Theorie der Functionen einer veränderlichen complexen Grösse',
     publication: 'Doctoral dissertation, Göttingen: E. A. Huth, 1851. 32 pages.', language: 'German',
-    summary: 'Complex differentiability, branched sheets, harmonic functions, the minimum principle, and a normalized conformal mapping to the disk.',
+    summary: 'The 1851 dissertation introducing the sheeted surfaces now called Riemann surfaces (§5), with complex differentiability, harmonic functions, the minimum principle, and a normalized conformal mapping to the disk.',
     links: [{label:'German text · Wilkins transcription',url:'https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Grund/'},{label:'1851 printing · Göttingen digitized copy',url:'https://gdz.sub.uni-goettingen.de/id/DE-611-HS-3206233'},{label:'English edition · Baker, Christenson & Orde, 2004',url:english1851.url}] },
   { id: 'jacobi-1829', authors: ['jacobi'], year: 1829,
     title: 'New foundations of the theory of elliptic functions',
@@ -132,6 +134,7 @@ works.find(w=>w.id==='weil-1949').externalReferences=weilExternalReferences;
 attachTextCoverage(works);
 
 export const people = [
+  ...weyl1913People,
   {id:'scheibner',name:'Wilhelm Scheibner',note:'Author of the 1860 continuous exposition of Riemann’s prime-counting paper. The historical commentary is translated beside the 1859 reading, with its proof limitations disclosed.',source:'https://gdz.sub.uni-goettingen.de/id/PPN599415665_0005',bibliography:[{title:'On the number of primes below an arbitrary bound · commentary in modern English',url:'https://liuyao12.github.io/math-expo/papers/riemann-1859/?commentary=scheibner-1860&view=commentary'}]},
   {id:'piltz',name:'Adolf Piltz',note:'Von Mangoldt acknowledges overlapping ideas in Piltz’s 1884 Jena habilitation thesis.',source:sources.mangoldt1895},
   {id:'stieltjes',name:'Thomas Jan Stieltjes',note:'The explicit Stirling remainder in von Mangoldt’s 1895 memoir is taken from Stieltjes’s 1889 paper.',source:sources.mangoldt1895},
@@ -174,6 +177,7 @@ existingWeierstrass.bibliography=[...(existingWeierstrass.bibliography??[]),...w
 // Only direct, checked work-to-work citations belong here. Reverse lists are
 // derived from these edges; related works and editorial sources stay separate.
 export const citations = [
+  ...weyl1913Citations,
   ...weilCitations,
   ...representationCitations,
   ...citations1902,
@@ -246,6 +250,7 @@ export const concepts = [
 ];
 
 export const bibliographicFields = {
+  'weyl-1913':weyl1913Bibliography,
   'littlewood-1914':{type:'article',journal:'Comptes rendus hebdomadaires des séances de l’Académie des sciences',volume:'158',pages:'1869--1872',month:'June',note:'Session of 22 June 1914'},
   ...weilBibliography,
   ...representationBibliography,
