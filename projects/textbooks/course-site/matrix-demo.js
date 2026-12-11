@@ -39,7 +39,9 @@
     function order(animate){
       const before=Object.fromEntries(Object.entries(factors).map(([name,node])=>[name,node.getBoundingClientRect()]));
       const rowMode=notation.mode==='row';
-      inputs.replaceChildren(rowMode?factors.A:factors.B,operator,rowMode?factors.B:factors.A);
+      inputs.replaceChildren(operator,rowMode?factors.B:factors.A,rowMode?factors.A:factors.B,result);
+      inputs.classList.add('matrix-aligned');
+      resultName.parentElement.classList.add('matrix-aligned-label');
       math(operator,'\\,');copy();
       if(animate&&!reduced())for(const [name,node] of Object.entries(factors)){
         const after=node.getBoundingClientRect(),dx=before[name].left-after.left,dy=before[name].top-after.top;
