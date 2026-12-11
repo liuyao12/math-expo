@@ -186,7 +186,8 @@ window.COURSE = {
               "body": "\n<img class=\"sphere-tangent-diagram\" src=\"assets/sphere-tangent.svg\" width=\"340\" height=\"270\" alt=\"A sphere with a tangent plane at a point, its outward normal, and an ambient direction decomposed into tangent and normal components.\">\n<p>On the unit sphere, choose</p>\n\\[p=\\frac1{\\sqrt3}[1,1,1].\\]\n<p>A tangent direction \\([a,b,c]\\) is perpendicular to the radius, so \\(a+b+c=0\\). These directions form exactly the plane we just calculated with.</p>\n<p>The plane drawn touching the sphere is \\(p+T_pS^2\\). Its displacement vectors form \\(T_pS^2\\), the parallel plane through the origin. Both descriptions of a direction still work here.</p>\n"
             }
           ],
-          "openExample": 0
+          "openExample": 0,
+          "connection": "<strong>Functions on the same plane.</strong> On \\(x+y+z=0\\), the three coordinate functions \\(x,y,z\\) span a two-dimensional space of linear functions. The six homogeneous quadratic monomials \\(x^2,xy,xz,y^2,yz,z^2\\) span a three-dimensional space, since \\(z=-x-y\\) leaves only \\(x^2,xy,y^2\\) independent. Allowing polynomials of arbitrary degree gives an infinite-dimensional space."
         },
         {
           "title": "Name the vector that survives a coordinate change.",
