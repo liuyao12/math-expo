@@ -279,7 +279,7 @@ window.COURSE = {
             }
           ],
           "openExample": 0,
-          "connection": "Solutions of a homogeneous linear differential equation form a vector space: any linear combination of solutions is again a solution. For example, the solutions of \\(f''+f=0\\) form a two-dimensional space with basis \\(\\cos x,\\sin x\\)."
+          "connection": "Solutions of a homogeneous linear differential equation form a vector space: any linear combination of solutions is again a solution. For example, every solution of \\(f''+f=0\\) has the form \\(a\\cos x+b\\sin x\\)."
         },
         {
           "title": "Recover length, distance, and angle.",
