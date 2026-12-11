@@ -186,9 +186,15 @@
         +(note.points?.length?'<ul class="margin-note">'+note.points.map(point=>'<li>'+point+'</li>').join('')+'</ul>':'');
       if(section.examples)return '<span class="margin-label">RUNNING EXAMPLES</span><div class="example-accordion">'+section.examples.map((example,j)=>'<details class="example-choice" name="examples-'+chapter.id+'-'+i+'"'+((section.openExample||0)===j?' open':'')+'><summary>'+example.title+'</summary>'+exampleBody(example)+'</details>').join('')+'</div>';
       if(section.example)return '<span class="margin-label">'+(section.example.label||'RUNNING EXAMPLE')+'</span><div class="figure side-example"><h3>'+section.example.title+'</h3>'+section.example.body+'</div>';
-      return section.demo?'<div data-demo="'+section.demo+'"></div>':'<span class="margin-label">IN THE MARGIN</span><p class="margin-note">'+(section.note||'')+'</p>';
+      return section.demo?'<div data-demo="'+section.demo+'"></div>':'<span class="margin-label">IN THE MARGIN</span>'+(section.note?'<p class="margin-note">'+section.note+'</p>':'');
     };
-    return chapter.sections.map((section,i)=>'<section class="section-grid">'+prose(section,i)+'<aside class="margin" aria-label="Examples for '+section.title+'">'+margin(section,i)+'</aside></section>').join('');
+    return chapter.sections.map((section,i)=>{
+      const primary=margin(section,i);
+      const hasPrimary=window.COURSE.passageNotes?.[section.anchor]||section.examples||section.example||section.demo;
+      const extra=hasPrimary&&section.note?'<p class="margin-note supplementary-note">'+section.note+'</p>':'';
+      const connection=section.connection?'<p class="margin-note supplementary-note"><strong>The same idea.</strong> '+section.connection+'</p>':'';
+      return '<section class="section-grid">'+prose(section,i)+'<aside class="margin" aria-label="Examples for '+section.title+'">'+primary+extra+connection+'</aside></section>';
+    }).join('');
   }
 
   function renderChapter(chapter){
