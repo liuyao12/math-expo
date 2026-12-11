@@ -278,7 +278,8 @@ window.COURSE = {
               "body": "\n<p>Take the real continuous functions on \\([0,\\pi]\\). Add and scale pointwise:</p>\n\\[t.(ah+bk)=a(t.h)+b(t.k).\\]\n<p>Use the pairing</p>\n\\[\\langle h,k\\rangle=\\int_0^\\pi(t.h)(t.k)\\,dt.\\]\n<p>Linearity comes from integration and symmetry from multiplication. A whole function is one vector. This larger space is infinite-dimensional; we will also use a two-dimensional subspace.</p>\n"
             }
           ],
-          "openExample": 0
+          "openExample": 0,
+          "connection": "Solutions of a homogeneous linear differential equation form a vector space: any linear combination of solutions is again a solution. For example, the solutions of \\(f''+f=0\\) form a two-dimensional space with basis \\(\\cos x,\\sin x\\)."
         },
         {
           "title": "Recover length, distance, and angle.",
