@@ -8,6 +8,10 @@ window.COURSE = {
     {
       "id": "II",
       "title": "Inner products and functions"
+    },
+    {
+      "id": "III",
+      "title": "Optional geometric explorations"
     }
   ],
   "chapters": [
@@ -198,45 +202,15 @@ window.COURSE = {
         },
         {
           "title": "Projection coefficients solve a geometric system.",
-          "body": "\n<p>Let \\(u_1,\\ldots,u_k\\) span the target subspace. Write the projected vector as \\(v.\\mathcal P=\\sum_j a_j u_j\\). Perpendicularity of the residual says</p>\n\\[u_i\\cdot\\left(v-\\sum_j a_j u_j\\right)=0.\\]\n<p>The coefficients form a list \\(a\\). The measurements form a list \\(b\\), with \\(b_i=u_i\\cdot v\\). Give each list its matrix representation:</p>\n\\[C=[a]^{\\mathsf T},\\qquad D=[b]^{\\mathsf T}.\\]\n\\[GC=D.\\]\n<div class=\"observation\"><span class=\"observation-label\">INNER PRODUCTS ARE NOT GENERALLY COORDINATES</span>\n<p>Choose directions with ambient lists \\([1,0]\\) and \\([1,1]\\), and let the ambient coordinates of \\(v\\) be \\(x=[1,2]\\). The measurements are \\(b=[1,3]\\), while the reconstruction coefficients are \\(a=[-1,2]\\). Thus \\(v=-u_1+2u_2\\). The Gram matrix connects the two lists:</p></div>\n\\[\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}\\begin{pmatrix}-1\\\\2\\end{pmatrix}=\\begin{pmatrix}1\\\\3\\end{pmatrix}.\\]\n<p>Let \\(A\\) contain the target directions in orthonormal ambient coordinates. If \\(X\\) represents the input list and \\(Y\\) the projected list, synthesis is \\(Y=AC\\). The projection matrix is</p>\n\\[P=A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}.\\]\n\\[Y=PX=A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}X.\\]\n<p>First take inner products with the target directions, then correct by the inverse Gram matrix, then reconstruct. When the <span data-row-copy=\"rows\" data-column-copy=\"columns\"></span> of \\(A\\) are orthonormal, the correction disappears. The same equations describe least-squares fitting.</p>\n",
+          "body": "\n<p>Let \\(u_1,\\ldots,u_k\\) be a basis of the target subspace (in particular, they are linearly independent). Write the projected vector as \\(v.\\mathcal P=\\sum_j a_j u_j\\). Perpendicularity of the residual says</p>\n\\[u_i\\cdot\\left(v-\\sum_j a_j u_j\\right)=0.\\]\n<p>The coefficients form a list \\(a\\). The measurements form a list \\(b\\), with \\(b_i=u_i\\cdot v\\). Give each list its matrix representation:</p>\n\\[C=[a]^{\\mathsf T},\\qquad D=[b]^{\\mathsf T}.\\]\n\\[GC=D.\\]\n<div class=\"observation\"><span class=\"observation-label\">INNER PRODUCTS ARE NOT GENERALLY COORDINATES</span>\n<p>Choose directions with ambient lists \\([1,0]\\) and \\([1,1]\\), and let the ambient coordinates of \\(v\\) be \\(x=[1,2]\\). The measurements are \\(b=[1,3]\\), while the reconstruction coefficients are \\(a=[-1,2]\\). Thus \\(v=-u_1+2u_2\\). The Gram matrix connects the two lists:</p></div>\n\\[\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}\\begin{pmatrix}-1\\\\2\\end{pmatrix}=\\begin{pmatrix}1\\\\3\\end{pmatrix}.\\]\n<p>Let \\(A\\) contain the target directions in orthonormal ambient coordinates. If \\(X\\) represents the input list and \\(Y\\) the projected list, synthesis is \\(Y=AC\\). The projection matrix is</p>\n\\[P=A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}.\\]\n\\[Y=PX=A(A^{\\mathsf T}A)^{-1}A^{\\mathsf T}X.\\]\n<p>First take inner products with the target directions, then correct by the inverse Gram matrix, then reconstruct. When the <span data-row-copy=\"rows\" data-column-copy=\"columns\"></span> of \\(A\\) are orthonormal, the correction disappears. The same equations describe least-squares fitting.</p>\n",
           "note": "Further development: kernel and image, rank–nullity, signed volume, and the distinction between \\(G'=S^{\\mathsf T}GS\\) for a Gram matrix and \\(M'=S^{-1}MS\\) for a linear operator."
-        }
-      ]
-    },
-    {
-      "id": "lattices",
-      "part": "I",
-      "number": "06",
-      "short": "Lattices and a four-dimensional tile",
-      "title": "Discrete points.<br>A space underneath.",
-      "subtitle": "A lattice retains the geometry of its ambient space but restricts the allowed coordinates to integers. The hat and turtle meet here, on a four-dimensional lattice.",
-      "concepts": [
-        "Integer coordinates",
-        "Oblique lattice bases",
-        "Hat–turtle projections"
-      ],
-      "intro": "A vector space allows every real combination of its basis directions. A lattice keeps only integer combinations. This is a precise way to make space discrete, and a reason to distinguish a coordinate grid from the Euclidean geometry it carries.",
-      "sections": [
-        {
-          "title": "A lattice is built from whole steps.",
-          "body": "<div class=\"definition\"><span class=\"definition-label\">DEFINITION · LATTICE</span><p>For linearly independent vectors \\(u_1,\\ldots,u_k\\) in \\(\\mathbb R^n\\), the lattice they generate is</p>\\[L=\\left\\{\\sum_{i=1}^k z_i u_i:z_i\\in\\mathbb Z\\right\\}.\\]<p>It is discrete in its span. It has full rank when \\(k=n\\).</p></div><p>The familiar square grid is one example. A triangular grid uses two equal-length basis vectors at an angle of \\(\\pi/3\\). Perpendicular coordinates are convenient but are not part of the definition.</p><p>Adding lattice points or taking integer multiples stays in the lattice. Arbitrary real scaling does not. Allowing rational coefficients instead of integers would give a dense set in the span, so it would lose this discreteness.</p><p>The Gram matrix measures lengths and angles in any such basis. Integer coordinates describe which points belong to the lattice; the Gram matrix describes their geometry.</p>"
-        },
-        {
-          "title": "The tile’s lattice coordinates carry a Gram matrix.",
-          "body": "<p>The hat–turtle boundary has fourteen fixed vertices in a rank-four lattice. They are stored as integer tuples \\([p,q,r,s]\\). These coefficients refer to two triangular lattice bases. Their Cartesian coordinates are</p>\\[[x_1,x_2,x_3,x_4]=\\left[p+\\frac q2,\\frac{\\sqrt3 q}{2},\\frac{\\sqrt3 r}{2},\\frac r2+s\\right].\\]<p>The corresponding Gram matrix is</p>\\[G=\\begin{pmatrix}1&1/2&0&0\\\\1/2&1&0&0\\\\0&0&1&1/2\\\\0&0&1/2&1\\end{pmatrix}.\\]<p>For the tracked vertex \\(x=[1,-2,0,-1]\\), its squared distance from the first vertex is \\([x]G[x]^{\\mathsf T}=4\\). Squaring and adding the four integer coefficients would give the wrong measurement.</p>",
-          "note": "The basis, its metric, and the viewing map play different roles. Keeping them separate makes the geometry computable."
-        },
-        {
-          "title": "The object stays fixed. Its image changes.",
-          "body": "<p>Write the Cartesian coordinate list of a point as \\(x=[x_1,x_2,x_3,x_4]\\). The screen map \\(m_\\theta\\) sends this list to</p>\\[x.m_\\theta=[(\\cos\\theta)x_1+(\\sin\\theta)x_3,(\\cos\\theta)x_2+(\\sin\\theta)x_4].\\]<p>In orthonormal Cartesian coordinates, \\([x.m_\\theta]^{\\mathsf T}=M_\\theta[x]^{\\mathsf T}\\). Its matrix is</p>\\[M_\\theta=\\begin{pmatrix}\\cos\\theta&0&\\sin\\theta&0\\\\0&\\cos\\theta&0&\\sin\\theta\\end{pmatrix}.\\]<p>The same fixed boundary gives the hat at \\(\\theta=\\pi/3\\) and the turtle at \\(\\theta=\\pi/6\\). Its fourteen vertices span four dimensions. A rigid three-dimensional model cannot preserve all of their Euclidean distances.</p><div class=\"definition\"><span class=\"definition-label\">A PROJECTION AND ITS SCREEN COORDINATES</span><p><span data-row-copy=\"The columns of\" data-column-copy=\"The rows of\"></span> \\(M_\\theta\\) are orthonormal, so \\(M_\\theta M_\\theta^{\\mathsf T}=I_2\\). The orthogonal projection within \\(\\mathbb R^4\\) is</p>\\[\\Pi_\\theta=M_\\theta^{\\mathsf T}M_\\theta.\\]<p>The rectangular map \\(M_\\theta\\) records that projection in an orthonormal basis of the viewing plane.</p></div><p>The lift follows <a href=\"https://www.math.univ-toulouse.fr/~cheritat/2023-monotile/4D-lift/index.html\" target=\"_blank\" rel=\"noopener\">Nan Ma and Arnaud Chéritat</a>. Here we use the fixed boundary from <a href=\"https://liuyao12.github.io/geometric-tree-search/apps/hat-turtle-projection/?view=tile\" target=\"_blank\" rel=\"noopener\">the existing hat–turtle construction</a>.</p><p>Use <em>Hat</em> and <em>Turtle</em> to turn the viewing plane smoothly, or play the whole transition. The live matrix gives the same map used to place every dot and every boundary vertex.</p>\n<div class=\"observation\"><span class=\"observation-label\">A DENSE IMAGE DOES NOT REQUIRE A DENSE LATTICE</span><p>For this lattice, put \\(t=\\tan\\theta/\\sqrt3\\). A rational value of \\(t\\) gives a discrete lattice image; an irrational value gives an image dense in the plane. Hat and turtle have \\(t=1\\) and \\(t=1/3\\). They are not the only exceptions: the <em>Other lattice view</em> button uses \\(t=1/2\\), at an angle of about \\(40.9^\\circ\\).</p></div>\n<details class=\"tile-math-note\"><summary>Why the rational slope matters</summary><p>After dividing the projected coordinates by \\(\\cos\\theta\\) and expressing them in the first triangular basis, a lattice point has coordinates</p>\\[\\bigl(p+t(r-s),\\ q+t(r+2s)\\bigr).\\]<p>For rational \\(t\\), these lie in a grid with a fixed common denominator. For irrational \\(t\\), the image contains all pairs whose coordinates belong to \\(\\mathbb Z+3t\\mathbb Z\\), which is dense in \\(\\mathbb R\\). The displayed dots are always a finite sample; increasing the sample can suggest this density but cannot prove it.</p></details>\n<p>The two perpendicular coordinates are</p>\\[x.n_\\theta=[-(\\sin\\theta)x_1+(\\cos\\theta)x_3,-(\\sin\\theta)x_2+(\\cos\\theta)x_4].\\]\n<p>The lower view shows these hidden coordinates relative to the tile’s center. A round window selects a thickened affine viewing plane in the original space; the opacity falls smoothly with perpendicular distance from its center. Move or narrow the window and watch different lattice points come forward.</p><p>The lifted boundary spans four dimensions, so it is not contained in a single affine plane. The initial window is thick enough to include all its vertices. Keeping a bounded window gives a locally finite selection of projected points, even when the image of the entire lattice is dense. The fading display is a soft illustration of this selection, not a reconstruction of a full hat tiling.</p>",
-          "demo": "hat-turtle"
         }
       ]
     },
     {
       "id": "eigenvectors",
       "part": "I",
-      "number": "07",
+      "number": "06",
       "short": "Directions that persist",
       "title": "Find the directions<br>a map preserves.",
       "subtitle": "Eigenvectors identify directions whose behavior under a transformation is especially simple.",
@@ -262,7 +236,7 @@ window.COURSE = {
     {
       "id": "inner-products",
       "part": "II",
-      "number": "08",
+      "number": "07",
       "short": "Inner product spaces",
       "title": "An inner product<br>gives vectors geometry.",
       "subtitle": "Develop the general theory after learning to calculate with rows and matrices. Plane, sphere, and function examples accompany each step.",
@@ -403,7 +377,7 @@ window.COURSE = {
     {
       "id": "fourier",
       "part": "II",
-      "number": "09",
+      "number": "08",
       "short": "Projection becomes Fourier",
       "title": "Approximation is<br>a geometric operation.",
       "subtitle": "Use a finite family of perpendicular functions as directions. Fourier coefficients are projection coordinates.",
@@ -429,7 +403,7 @@ window.COURSE = {
     {
       "id": "operators",
       "part": "II",
-      "number": "10",
+      "number": "09",
       "short": "Eigenfunctions and modes",
       "title": "A shape that<br>keeps its identity.",
       "subtitle": "Return to eigenvectors through operators on functions. The same modes used for approximation can have simple dynamics.",
@@ -449,6 +423,36 @@ window.COURSE = {
           "title": "Modes turn evolution into scalar equations.",
           "body": "\n            <p>For the heat equation on a periodic interval, an individual mode evolves as</p>\\[(x,t).u=e^{-n^2t}\\cos nx.\\]\n            <p>Its shape stays the same while its amplitude decreases. Higher-frequency modes decay more quickly. A finite sum evolves by letting each mode follow its own scalar equation.</p>\n            <p>This connects two uses of the same functions: they provide perpendicular directions for approximation and simple modes for an operator.</p>\n            <h3>Beyond this first draft</h3><p>We can now separate addition and scaling from measurement to introduce general vector spaces. Later, composition of invertible maps leads to groups; changing the field leads to finite geometries, coding, and matrix groups.</p>\n            <p>The Fano plane and its matrix symmetries will supply a final motivation for the Sylow theorems, without requiring their proofs.</p>",
           "note": "The later algebraic chapters are planned rather than drafted. They will preserve the same pattern: a concrete example alongside the structure it motivates."
+        }
+      ]
+    },
+    {
+      "id": "lattices",
+      "part": "III",
+      "number": "10",
+      "short": "Lattices and a four-dimensional tile",
+      "title": "Discrete points.<br>A space underneath.",
+      "subtitle": "A lattice retains the geometry of its ambient space but restricts the allowed coordinates to integers. The hat and turtle meet here, on a four-dimensional lattice.",
+      "concepts": [
+        "Integer coordinates",
+        "Oblique lattice bases",
+        "Hat–turtle projections"
+      ],
+      "intro": "A vector space allows every real combination of its basis directions. A lattice keeps only integer combinations. This is a precise way to make space discrete, and a reason to distinguish a coordinate grid from the Euclidean geometry it carries.",
+      "sections": [
+        {
+          "title": "A lattice is built from whole steps.",
+          "body": "<div class=\"definition\"><span class=\"definition-label\">DEFINITION · LATTICE</span><p>For linearly independent vectors \\(u_1,\\ldots,u_k\\) in \\(\\mathbb R^n\\), the lattice they generate is</p>\\[L=\\left\\{\\sum_{i=1}^k z_i u_i:z_i\\in\\mathbb Z\\right\\}.\\]<p>It is discrete in its span. It has full rank when \\(k=n\\).</p></div><p>The familiar square grid is one example. A triangular grid uses two equal-length basis vectors at an angle of \\(\\pi/3\\). Perpendicular coordinates are convenient but are not part of the definition.</p><p>Adding lattice points or taking integer multiples stays in the lattice. Arbitrary real scaling does not. Allowing rational coefficients instead of integers would give a dense set in the span, so it would lose this discreteness.</p><p>The Gram matrix measures lengths and angles in any such basis. Integer coordinates describe which points belong to the lattice; the Gram matrix describes their geometry.</p>"
+        },
+        {
+          "title": "The tile’s lattice coordinates carry a Gram matrix.",
+          "body": "<p>The hat–turtle boundary has fourteen fixed vertices in a rank-four lattice. They are stored as integer tuples \\([p,q,r,s]\\). These coefficients refer to two triangular lattice bases. Their Cartesian coordinates are</p>\\[[x_1,x_2,x_3,x_4]=\\left[p+\\frac q2,\\frac{\\sqrt3 q}{2},\\frac{\\sqrt3 r}{2},\\frac r2+s\\right].\\]<p>The corresponding Gram matrix is</p>\\[G=\\begin{pmatrix}1&1/2&0&0\\\\1/2&1&0&0\\\\0&0&1&1/2\\\\0&0&1/2&1\\end{pmatrix}.\\]<p>For the tracked vertex \\(x=[1,-2,0,-1]\\), its squared distance from the first vertex is \\([x]G[x]^{\\mathsf T}=4\\). Squaring and adding the four integer coefficients would give the wrong measurement.</p>",
+          "note": "The basis, its metric, and the viewing map play different roles. Keeping them separate makes the geometry computable."
+        },
+        {
+          "title": "The object stays fixed. Its image changes.",
+          "body": "<p>Write the Cartesian coordinate list of a point as \\(x=[x_1,x_2,x_3,x_4]\\). The screen map \\(m_\\theta\\) sends this list to</p>\\[x.m_\\theta=[(\\cos\\theta)x_1+(\\sin\\theta)x_3,(\\cos\\theta)x_2+(\\sin\\theta)x_4].\\]<p>In orthonormal Cartesian coordinates, \\([x.m_\\theta]^{\\mathsf T}=M_\\theta[x]^{\\mathsf T}\\). Its matrix is</p>\\[M_\\theta=\\begin{pmatrix}\\cos\\theta&0&\\sin\\theta&0\\\\0&\\cos\\theta&0&\\sin\\theta\\end{pmatrix}.\\]<p>The same fixed boundary gives the hat at \\(\\theta=\\pi/3\\) and the turtle at \\(\\theta=\\pi/6\\). Its fourteen vertices span four dimensions. A rigid three-dimensional model cannot preserve all of their Euclidean distances.</p><div class=\"definition\"><span class=\"definition-label\">A PROJECTION AND ITS SCREEN COORDINATES</span><p><span data-row-copy=\"The columns of\" data-column-copy=\"The rows of\"></span> \\(M_\\theta\\) are orthonormal, so \\(M_\\theta M_\\theta^{\\mathsf T}=I_2\\). The orthogonal projection within \\(\\mathbb R^4\\) is</p>\\[\\Pi_\\theta=M_\\theta^{\\mathsf T}M_\\theta.\\]<p>The rectangular map \\(M_\\theta\\) records that projection in an orthonormal basis of the viewing plane.</p></div><p>The lift follows <a href=\"https://www.math.univ-toulouse.fr/~cheritat/2023-monotile/4D-lift/index.html\" target=\"_blank\" rel=\"noopener\">Nan Ma and Arnaud Chéritat</a>. Here we use the fixed boundary from <a href=\"https://liuyao12.github.io/geometric-tree-search/apps/hat-turtle-projection/?view=tile\" target=\"_blank\" rel=\"noopener\">the existing hat–turtle construction</a>.</p><p>Use <em>Hat</em> and <em>Turtle</em> to turn the viewing plane smoothly, or play the whole transition. The live matrix gives the same map used to place every dot and every boundary vertex.</p>\n<div class=\"observation\"><span class=\"observation-label\">A DENSE IMAGE DOES NOT REQUIRE A DENSE LATTICE</span><p>For this lattice, put \\(t=\\tan\\theta/\\sqrt3\\). A rational value of \\(t\\) gives a discrete lattice image; an irrational value gives an image dense in the plane. Hat and turtle have \\(t=1\\) and \\(t=1/3\\). They are not the only exceptions: the <em>Other lattice view</em> button uses \\(t=1/2\\), at an angle of about \\(40.9^\\circ\\).</p></div>\n<details class=\"tile-math-note\"><summary>Why the rational slope matters</summary><p>After dividing the projected coordinates by \\(\\cos\\theta\\) and expressing them in the first triangular basis, a lattice point has coordinates</p>\\[\\bigl(p+t(r-s),\\ q+t(r+2s)\\bigr).\\]<p>For rational \\(t\\), these lie in a grid with a fixed common denominator. For irrational \\(t\\), the image contains all pairs whose coordinates belong to \\(\\mathbb Z+3t\\mathbb Z\\), which is dense in \\(\\mathbb R\\). The displayed dots are always a finite sample; increasing the sample can suggest this density but cannot prove it.</p></details>\n<p>The two perpendicular coordinates are</p>\\[x.n_\\theta=[-(\\sin\\theta)x_1+(\\cos\\theta)x_3,-(\\sin\\theta)x_2+(\\cos\\theta)x_4].\\]\n<p>The lower view shows these hidden coordinates relative to the tile’s center. A round window selects a thickened affine viewing plane in the original space; the opacity falls smoothly with perpendicular distance from its center. Move or narrow the window and watch different lattice points come forward.</p><p>The lifted boundary spans four dimensions, so it is not contained in a single affine plane. The initial window is thick enough to include all its vertices. Keeping a bounded window gives a locally finite selection of projected points, even when the image of the entire lattice is dense. The fading display is a soft illustration of this selection, not a reconstruction of a full hat tiling.</p>",
+          "demo": "hat-turtle"
         }
       ]
     }
