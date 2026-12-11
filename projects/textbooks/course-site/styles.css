@@ -131,3 +131,6 @@
 .tangent-area-film figcaption{padding:15px 16px 18px;font:400 13px/1.8 var(--serif);color:#b8c7d9}
 .tangent-area-film .katex{font-size:.95em}
 .tangent-area-film .film-wedge-formula{display:block;text-align:center;margin:10px 0}
+
+/* Row/column intersection layout for the product demo. */
+.matrix-inputs.matrix-aligned{grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:auto auto;gap:8px;align-items:center;justify-items:center;margin:10px 0;min-height:0}.matrix-aligned>.matrix-operator{grid-column:1;grid-row:1}.matrix-aligned>.matrix-factor:nth-child(2){grid-column:2;grid-row:1}.matrix-aligned>.matrix-factor:nth-child(3){grid-column:1;grid-row:2}.matrix-aligned>.matrix-result{grid-column:2;grid-row:2}.matrix-aligned-label{min-height:0;margin:4px 0}.matrix-aligned .matrix-array .katex,.matrix-aligned .matrix-result .katex{font-size:1em}.matrix-aligned .matrix-factor-name,.matrix-aligned .matrix-dimensions{margin:0}.matrix-aligned>.matrix-factor:nth-child(3){display:flex;flex-direction:column;align-items:center}.matrix-aligned>.matrix-factor:nth-child(3) .matrix-factor-name,.matrix-aligned>.matrix-factor:nth-child(3) .matrix-dimensions{display:none}
