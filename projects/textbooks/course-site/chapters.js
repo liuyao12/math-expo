@@ -36,12 +36,14 @@ window.COURSE = {
         },
         {
           "title": "A picture suggests. Coordinates let us check.",
-          "body": "<p>The side example shows shadows of three regular four-dimensional polytopes. In the original space each has equal-length edges. Their images can have different lengths, overlap, or cross. A drawing does not preserve every geometric fact.</p><p>For the tesseract, a complete vertex list fits into one rule:</p>\\[\\{(\\varepsilon_1,\\varepsilon_2,\\varepsilon_3,\\varepsilon_4):\\varepsilon_i\\in\\{-1,1\\}\\}.\\]\n<p>There are \\(2^4=16\\) vertices. Two are joined by an edge exactly when one coordinate changes sign, so every edge has length \\(2\\). Each vertex meets four edges, giving \\(16\\cdot4/2=32\\) edges altogether.</p>\n<p>We have established facts in four dimensions without relying on a four-dimensional picture. Vectors will describe displacements and measure distances. Matrices will describe symmetries and projections. We begin by recovering those tools in familiar Euclidean space, then use them where spatial intuition is incomplete.</p>\n<p class=\"question\">When a rotation makes two projected vertices coincide, have the original vertices collided?</p>"
+          "body": "<p>The side example shows shadows of three regular four-dimensional polytopes. In the original space each has equal-length edges. Their images can have different lengths, overlap, or cross. A drawing does not preserve every geometric fact.</p><p>For the tesseract, a complete vertex list fits into one rule:</p>\\[\\{(\\varepsilon_1,\\varepsilon_2,\\varepsilon_3,\\varepsilon_4):\\varepsilon_i\\in\\{-1,1\\}\\}.\\]\n<p>There are \\(2^4=16\\) vertices. Two are joined by an edge exactly when one coordinate changes sign, so every edge has length \\(2\\). Each vertex meets four edges, giving \\(16\\cdot4/2=32\\) edges altogether.</p>\n<p>We have established facts in four dimensions without relying on a four-dimensional picture. Vectors will describe displacements and measure distances. Matrices will describe symmetries and projections. We begin by recovering those tools in familiar Euclidean space, then use them where spatial intuition is incomplete.</p>\n<p class=\"question\">When a rotation makes two projected vertices coincide, have the original vertices collided?</p>",
+          "connection": "The vertices of an \\(n\\)-dimensional cube can be labeled by binary strings of length \\(n\\). Its edges join strings differing in one position. The same object appears in geometry and in combinatorics."
         },
         {
           "title": "A point is a place. A vector is a displacement.",
           "body": "\n            <p>Two points determine a displacement. Record it as a row vector, such as \\(u=[1,2,3]\\): one unit in the first coordinate direction, two in the second, three in the third. Add rows entry by entry and scale all their entries together. For now, these concrete rows are our working vectors. The same displacement can start at many different points. This distinction lets us separate a direction from the location of a line or plane.</p>\n            <div class=\"definition\"><span class=\"definition-label\">DEFINITION · LINE AND AFFINE PLANE</span><p>A line through a point \\(p\\), in a nonzero direction \\(u\\), is</p>\\[\\{p+tu:t\\in\\mathbb R\\}.\\]<p>An affine plane through \\(p\\), with independent directions \\(u,v\\), is</p>\\[\\{p+su+tv:s,t\\in\\mathbb R\\}.\\]</div>\n            <p>A plane through the origin is also a linear subspace. Moving the plane changes its location while preserving its directions.</p>\n            <div class=\"observation\"><span class=\"observation-label\">A PICTURE CAN HIDE AN INTERSECTION</span><p>Two lines in space can be neither parallel nor intersecting. Such lines are <em>skew</em>. Their shadows may cross even though the original lines never meet.</p></div>\n            <p class=\"question\">When two lines cross on the screen, what additional information would convince you that they meet in space?</p>",
-          "demo": "space"
+          "demo": "space",
+          "connection": "The difference of two functions with the same boundary values vanishes at the boundary. Thus the functions satisfying prescribed linear boundary values form an affine space (when nonempty), just like a plane displaced from the origin."
         },
         {
           "title": "Coordinates make geometry calculable.",
@@ -73,7 +75,8 @@ window.COURSE = {
         {
           "title": "Two projections bring new surprises.",
           "body": "\n            <p>An oblique projection also keeps the target subspace fixed, but removes components along a different complementary subspace. Its image alone does not determine the map.</p>\n            <div class=\"observation\"><span class=\"observation-label\">COMPOSITION IS NOT INNOCENT</span><p>Two orthogonal projections need not commute, and their composition need not be a projection. The second projection can undo part of what the first one accomplished.</p></div>\n            <p>For orthogonal projections \\(\\mathcal P,\\mathcal Q\\), commutativity is exactly the condition that makes \\(\\mathcal P\\mathcal Q\\) the orthogonal projection onto the intersection of their images.</p>\n            <p>The side example compares successive projections onto two lines. Follow the intermediate point as well as the final one.</p>\n            <p class=\"question\">Why does projecting twice onto the same line differ from projecting successively onto two different lines?</p>",
-          "demo": "projection-composition"
+          "demo": "projection-composition",
+          "connection": "Two operations on functions need not commute. Differentiating \\(xf(x)\\) gives \\(f(x)+xf'(x)\\), not just \\(xf'(x)\\). The order of operations matters in calculus just as in geometry."
         }
       ]
     },
@@ -99,7 +102,8 @@ window.COURSE = {
         {
           "title": "Two reflections make a rotation.",
           "body": "\n            <p>In a plane, reflect first across a line at angle \\(\\alpha\\), then across a line at angle \\(\\beta\\), with both lines passing through the origin. The result is rotation by</p>\\[2(\\beta-\\alpha).\\]\n            <p>Reversing the order reverses the rotation. In three dimensions, reflecting across two intersecting planes produces a rotation about their intersection line.</p>\n            <p>Changing the angle between the reflecting lines changes the rotation continuously. Composition turns two simple operations into a family of new ones.</p>\n            <p class=\"question\">What happens when the two reflecting planes are parallel and distinct?</p>",
-          "demo": "reflection"
+          "demo": "reflection",
+          "connection": "The identities for \\(\\cos(\\alpha+\\beta)\\) and \\(\\sin(\\alpha+\\beta)\\) are the entries of the product of two planar rotation matrices. The trigonometric addition formulas are laws of composition."
         }
       ]
     },
@@ -131,7 +135,8 @@ window.COURSE = {
           "title": "Rotation no longer requires a fixed axis.",
           "body": "\n            <p>Rotate simultaneously in the two coordinate planes:</p>\\[R=\\begin{pmatrix}R_\\alpha&0\\\\0&R_\\beta\\end{pmatrix},\\qquad R_\\theta=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}.\\]\n            <p>If neither angle is a multiple of \\(2\\pi\\), this transformation fixes no nonzero vector. The familiar fixed axis of a three-dimensional rotation is not a universal feature of rotation.</p>\n            <div class=\"observation\"><span class=\"observation-label\">SECTION AND PROJECTION ANSWER DIFFERENT QUESTIONS</span><p>A section asks which points lie in a chosen slice. A projection records the image of every point. Apparent crossings in a shadow do not establish intersections in the original space.</p></div><p>The tesseract lets us explore independent rotations while keeping the object separate from its displayed image.</p><p>A simple rotation has one angle zero and fixes the other coordinate plane pointwise. A double rotation with both angles nonzero modulo \\(2\\pi\\) fixes only the origin. When the two angles agree, this example is <em>isoclinic</em>: every nonzero vector makes the same angle with its image (taking the angle in \\([0,\\pi]\\)).</p><p>Try the presets: one rotating plane, two independent planes, and equal turns. The displayed wireframe is always a projection of the same tesseract.</p>",
           "note": "A three-dimensional or two-dimensional display can provide evidence about a four-dimensional object. Coordinate calculations establish which claims that evidence supports.",
-          "demo": "four-d"
+          "demo": "four-d",
+          "connection": "Translate a function by replacing \\(f(x)\\) with \\(f(x+h)\\). On the plane spanned by \\(\\cos nx\\) and \\(\\sin nx\\), this operation is a rotation (through an angle of magnitude \\(nh\\)). Different frequencies rotate at different speeds."
         }
       ]
     },
@@ -160,12 +165,14 @@ window.COURSE = {
               "body": "\n<p>The rows \\([1,2,-3]\\) and \\([2,-1,-1]\\) lie in the plane</p>\n\\[x+y+z=0.\\]\n<p>Their sum \\([3,1,-4]\\) stays in it, as does every real multiple of either row. This is a concrete collection of rows closed under our two basic operations.</p>\n<p>Try writing every row in the plane as</p>\n\\[[s,t,-s-t].\\]\n<p>Two entries determine the third. The plane has room for two independent directions, despite the three entries in each ambient row.</p>\n"
             }
           ],
-          "openExample": 0
+          "openExample": 0,
+          "connection": "Differentiation sends \\(a+bx+cx^2\\) to \\(b+2cx\\). On coefficient lists it is just the rectangular matrix operation \\([a,b,c]\\mapsto[b,2c]\\)."
         },
         {
           "title": "A matrix product is still a row meeting a column.",
           "body": "\n<p>The toggle transposes the matrices representing the same transformations. Both modes use ordinary row-by-column multiplication, with row-first indexing. The list \\(x\\) stays a row list; its representing matrix can be \\([x]\\) or \\([x]^{\\mathsf T}\\).</p>\n\\[\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\begin{pmatrix}x_1\\\\x_2\\end{pmatrix}=\\begin{pmatrix}ax_1+bx_2\\\\cx_1+dx_2\\end{pmatrix}.\\]\n<p>The displayed input and output are matrices, with one row or one column. Each scalar entry of a product is</p>\n\\[(BA)_{m,n}=\\sum_k B_{m,k}A_{k,n}.\\]\n\\[A\\in\\mathbb R^{k\\times n},\\qquad B\\in\\mathbb R^{m\\times k}.\\]\n<p>Associativity and the reversal rules retain their familiar forms:</p>\n\\[(AB)C=A(BC),\\qquad (AB)^{\\mathsf T}=B^{\\mathsf T}A^{\\mathsf T}.\\]\n\\[(AB)^{-1}=B^{-1}A^{-1}.\\]\n<p>The inverse formula assumes both factors are square and invertible. The animation follows individual entries as rectangular matrices transpose.</p>\n",
-          "demo": "matrix-product"
+          "demo": "matrix-product",
+          "connection": "The chain rule for a composition of differentiable maps is matrix multiplication: the derivative of each map is a linear approximation, and composing the approximations gives the derivative of the composition."
         },
         {
           "title": "Describe the same plane with two or three numbers.",
@@ -195,7 +202,8 @@ window.COURSE = {
               "body": "\n<p>A tangent vector is a direction at a specified point \\(p\\). We can record it with three constrained ambient entries, or two entries in a tangent frame.</p>\n<p>Move to another point on the sphere: its tangent plane changes. There is no single fixed pair of ambient directions that describes all these planes.</p>\n<p>The notation \\(v\\in T_pS^2\\) keeps the direction and its tangent space in view while we change its coordinates. We can still add and scale tangent vectors at this fixed point.</p>\n<p>Later, \\(\\mathrm dx_p\\) will measure the first ambient component of a tangent direction. This measurement is a covector, distinct from the direction it measures.</p>\n"
             }
           ],
-          "openExample": 0
+          "openExample": 0,
+          "connection": "A polynomial can be written in powers of \\(x\\) or in powers of \\(x-a\\). Its Taylor coefficients are simply coordinates in the latter basis. The function has not changed; only its description has."
         },
         {
           "title": "The Gram matrix records the coordinate directions’ geometry.",
@@ -226,12 +234,13 @@ window.COURSE = {
         {
           "title": "A preserved direction becomes a scalar equation.",
           "body": "\n            <div class=\"definition\"><span class=\"definition-label\">DEFINITION · EIGENVECTOR AND EIGENVALUE</span><p>A nonzero vector \\(v\\) is an eigenvector of a linear map \\(T\\) if</p>\\[v.T=\\lambda v\\]<p>for some scalar \\(\\lambda\\), its eigenvalue.</p></div>\n            <p>Along an eigenvector, iteration is simple: \\(v.T^m=\\lambda^mv\\). A basis of eigenvectors separates the transformation into independent scalings.</p>\n            <div class=\"observation\"><span class=\"observation-label\">A BASIS OF EIGENVECTORS IS NOT GUARANTEED</span><p>A nontrivial shear has only one line of eigenvectors in the plane. A rotation through an angle other than a multiple of \\(\\pi\\) has no real eigenvectors in the plane.</p></div>\n            <p>The side example compares a stretch, a shear, and a rotation. Move the initial direction and look for a transformed vector on the same line.</p>",
-          "demo": "eigenvectors"
+          "demo": "eigenvectors",
+          "connection": "The equation \\(f'=\\lambda f\\) asks for an eigenvector of differentiation. Its familiar exponential solutions \\(f(x)=Ce^{\\lambda x}\\) explain why exponentials play such a central role in linear differential equations."
         },
         {
           "title": "Symmetry supplies an orthogonal basis.",
           "body": "\n            <p>The finite-dimensional spectral theorem is an especially strong conclusion: a real symmetric matrix admits an orthonormal basis of eigenvectors.</p>\\[M=Q\\Lambda Q^{\\mathsf T},\\qquad Q^{\\mathsf T}Q=I.\\]\n            <p>In those coordinates, a symmetric transformation becomes a diagonal scaling. Orthogonal projection and reflection are examples we already understand: their eigenvalues describe which components are kept, removed, or reversed.</p>\n            <p>In the second part, functions will become vectors and operators will replace matrices. We will look again for shapes whose identity survives an operation.</p>",
-          "note": "Projection onto a nontrivial proper subspace has eigenvalues \\(0\\) and \\(1\\). Reflection across it has eigenvalues \\(1\\) and \\(-1\\). The eigenspaces are the geometric components already visible in the projection animation.<br><br><strong>The same idea in function spaces: Fourier series.</strong> Think of a differential operator as a matrix acting on functions. For the operator \\(-d^2/dx^2\\), sine and cosine are eigenvectors:<br>\\(-(\\sin nx)''=n^2\\sin nx\\),<br>\\(-(\\cos nx)''=n^2\\cos nx\\).<br>Fourier series express a function in these eigenvectors. In this basis the operator is diagonal: each frequency is simply multiplied by \\(n^2\\). This is diagonalization in a space of functions."
+          "note": "Projection onto a nontrivial proper subspace has eigenvalues \\(0\\) and \\(1\\). Reflection across it has eigenvalues \\(1\\) and \\(-1\\). The eigenspaces are the geometric components already visible in the projection animation.<br><br><strong>The same idea in function spaces: Fourier series.</strong> Think of a differential operator as a matrix acting on functions. For the operator \\(-d^2/dx^2\\), sine and cosine are eigenvectors:<br>\\(-(\\sin nx)''=n^2\\sin nx\\),<br>\\(-(\\cos nx)''=n^2\\cos nx\\).<br>Fourier series express a periodic function in these eigenvectors (together with the constant function). In this basis the operator is diagonal: each frequency is simply multiplied by \\(n^2\\). This is diagonalization in a space of functions."
         }
       ]
     },
@@ -289,7 +298,8 @@ window.COURSE = {
               "body": "\n\\[\\|h\\|^2=\\int_0^\\pi(t.h)^2\\,dt.\\]\n<p>The square cannot cancel itself. A continuous function that is nonzero somewhere has a positive integral of its square, so this pairing is positive definite.</p>\n<p>The zero vector is the function that vanishes everywhere, rather than a function that merely vanishes at some points.</p>\n<p>For \\(f=\\sin\\) and \\(g=\\cos\\),</p>\n\\[\\|f\\|^2=\\|g\\|^2=\\frac\\pi2.\\]\n"
             }
           ],
-          "openExample": 0
+          "openExample": 0,
+          "connection": "The same Cauchy–Schwarz inequality that bounds the dot product of two vectors bounds the integral of a product of two functions. A familiar inequality of calculus is a statement about angles."
         },
         {
           "title": "Orthogonality gives perpendicular decomposition.",
@@ -308,7 +318,8 @@ window.COURSE = {
               "demo": "function-inner-product"
             }
           ],
-          "openExample": 2
+          "openExample": 2,
+          "connection": "On \\([-1,1]\\), the functions \\(1\\), \\(x\\), and \\(x^2-1/3\\) are mutually orthogonal for the integral inner product. Making perpendicular axes out of powers of \\(x\\) leads to the Legendre polynomials."
         },
         {
           "title": "A Gram matrix expresses the geometry in coordinates.",
@@ -347,7 +358,8 @@ window.COURSE = {
               "body": "\n<p>Stay in the two-dimensional space \\(E=\\operatorname{span}\\{\\sin,\\cos\\}\\). Evaluation at zero is a covector:</p>\n\\[h.\\operatorname{ev}_0=0.h.\\]\n<p>If \\(h=a\\sin+b\\cos\\), this measurement returns \\(b\\). Its column is</p>\n\\[B=\\begin{bmatrix}0\\\\1\\end{bmatrix}.\\]\n<p>Raising with \\(G_E^{-1}=(2/\\pi)I_2\\) gives the representing vector</p>\n\\[(\\operatorname{ev}_0)^\\sharp=\\frac2\\pi\\cos.\\]\n\\[h.\\operatorname{ev}_0=\\left\\langle h,\\frac2\\pi\\cos\\right\\rangle.\\]\n<p>Here the vector is a function, while the covector measures functions. This representation is for the finite plane \\(E\\); it is not a claim about point evaluation on the entire continuous-function space.</p>\n"
             }
           ],
-          "openExample": 1
+          "openExample": 1,
+          "connection": "Evaluating a function at a fixed point, or evaluating its integral over a fixed interval, gives a linear measurement of that function. Both are covectors on suitable function spaces, even though neither looks like a row or column of numbers."
         },
         {
           "title": "Project by retaining the perpendicular components.",
@@ -372,7 +384,8 @@ window.COURSE = {
         {
           "title": "Coordinate readings extend to signed area.",
           "body": "\n<p>Return to a surface point \\(p\\). Imagine magnifying a shrinking patch around it, keeping the first-order displacements at a fixed scale. The limiting linear space is the tangent plane \\(T_pS^2\\). It extends without bound; the drawing shows a finite window.</p>\n<p>The functions \\(\\mathrm dx_p,\\mathrm dy_p,\\mathrm dz_p\\) are coordinates on this plane of tangent vectors:</p>\n\\[w.\\mathrm dx_p=w_x,\\qquad w.\\mathrm dy_p=w_y,\\qquad w.\\mathrm dz_p=w_z.\\]\n<p>They read a vector’s signed components. Two such readings turn an ordered pair of tangent vectors into the signed area of a projected parallelogram.</p>\n<div class=\"definition\"><span class=\"definition-label\">FIRST WEDGE PRODUCT · AN ORIENTED AREA MEASUREMENT</span>\n<p>For covectors \\(\\alpha,\\beta\\), define</p>\n\\[(u,v).(\\alpha\\wedge\\beta)=(u.\\alpha)(v.\\beta)-(u.\\beta)(v.\\alpha).\\]\n<p>In particular,</p>\n\\[(u,v).(\\mathrm dx_p\\wedge\\mathrm dy_p)=u_xv_y-u_yv_x.\\]\n<p>This determinant is the signed area in the coordinate plane. Exchanging the inputs reverses its sign. Parallel inputs give zero.</p></div>\n<p>The thermometer is the central picture: a form is a scalar measurement. A one-form reads one arrow; a two-form reads an ordered pair. The arrows change while the measuring rule stays fixed. No inner product is needed to form a wedge product.</p>\n<details><summary>What the zoom means</summary>\n<p>For a unit sphere point \\(p\\) and a fixed tangent vector \\(w\\), the surface point in its direction is</p>\n\\[\\frac{p+\\epsilon w}{\\|p+\\epsilon w\\|}.\\]\n<p>Translate back to \\(p\\) and magnify by \\(1/\\epsilon\\):</p>\n\\[\\frac1\\epsilon\\left(\\frac{p+\\epsilon w}{\\|p+\\epsilon w\\|}-p\\right)\\longrightarrow w.\\]\n<p>Every fixed tangent vector appears in this limit. The tangent plane is the linear model of the surface at the chosen point.</p></details>\n<details><summary>From signed area to signed volume</summary>\n<p>Three coordinate forms measure the signed volume of a parallelepiped:</p>\n\\[(u,v,w).(\\mathrm dx\\wedge\\mathrm dy\\wedge\\mathrm dz)=\\det\\begin{bmatrix}u_x&u_y&u_z\\\\v_x&v_y&v_z\\\\w_x&w_y&w_z\\end{bmatrix}.\\]\n<p>In a two-dimensional tangent plane, any three tangent vectors are dependent, so this volume is zero. A nonzero volume measurement requires three independent directions.</p></details>\n",
-          "demo": "tangent-area"
+          "demo": "tangent-area",
+          "connection": "In multivariable calculus, the Jacobian determinant describes the signed area or volume change of the local linear approximation. The area measured by a wedge product is the same determinant that appears in a change of variables."
         }
       ]
     },
@@ -393,12 +406,13 @@ window.COURSE = {
         {
           "title": "The projection equations survive unchanged.",
           "body": "<p>For this chapter, use the full-period interval \\([0,2\\pi]\\) and its integral inner product. The squared lengths of sine and cosine are now \\(\\pi\\), rather than \\(\\pi/2\\) as in the preceding chapter.</p>\n            <p>For independent functions \\(u_1,\\ldots,u_k\\), the best approximation \\(p=\\sum_jc_ju_j\\), in the integral norm, satisfies the same matrix equations. Use the coefficient list \\(a=[c_1,\\ldots,c_k]\\), measurement list \\(b\\), and their matrices \\(C,D\\) as in the finite-dimensional chapter:</p>\\[GC=D,\\qquad G_{ij}=\\langle u_i,u_j\\rangle,\\qquad b_i=\\langle u_i,f\\rangle.\\]\n            <p>For the trigonometric family \\(1,\\cos x,\\sin x,\\ldots,\\cos Nx,\\sin Nx\\), the Gram matrix is diagonal:</p>\\[G=\\operatorname{diag}(2\\pi,\\pi,\\pi,\\ldots,\\pi,\\pi).\\]\n            <p>The resulting projection is</p>\\[x.(f.P_N)=\\frac{a_0}{2}+\\sum_{n=1}^{N}\\bigl(a_n\\cos nx+b_n\\sin nx\\bigr),\\]\n            \\[a_n=\\frac1\\pi\\int_0^{2\\pi}(x.f)\\cos nx\\,dx,\\qquad b_n=\\frac1\\pi\\int_0^{2\\pi}x.f\\sin nx\\,dx.\\]\n            <p>The constant direction has squared length \\(2\\pi\\), which accounts for the factor \\(a_0/2\\).</p>",
-          "demo": "fourier"
+          "demo": "fourier",
+          "connection": "Fourier coefficients play the role of coordinate readings along perpendicular axes. The familiar formula for finding a component of a vector by a dot product becomes an integral against a sine or cosine."
         },
         {
           "title": "Finite projection first. Infinite expansion next.",
           "body": "\n            <p>Every finite partial sum is an ordinary projection onto a finite-dimensional subspace. Its residual is perpendicular to every retained mode.</p>\\[\\|f\\|^2=\\|f.P_N\\|^2+\\|f-f.P_N\\|^2.\\]\n            <p>As the approximation spaces grow, the projection error cannot increase. This is already a rigorous geometric statement, without resolving every question about infinite series.</p>\n            <div class=\"observation\"><span class=\"observation-label\">CONVERGENCE NEEDS ITS OWN QUESTION</span><p>Convergence in the integral norm, pointwise convergence, and uniform convergence are different claims. An infinite orthogonal expansion also differs from a finite algebraic basis expansion.</p></div>\n            <p>The side example approximates a continuous periodic triangle wave. Further examples can explore discontinuities and introduce the space of square-integrable functions, with functions equal almost everywhere identified.</p>",
-          "note": "For a periodic triangle wave \\(x.f=|x-\\pi|-\\pi/2\\), the only nonzero Fourier coefficients are \\(a_n=4/(\\pi n^2)\\) for positive odd \\(n\\). Its average is zero.<br><br><strong>The same idea in function spaces.</strong> The sum of the squared lengths of the orthogonal Fourier components equals the squared length of the function (in the integral norm). This is the Pythagorean theorem for Fourier series, known as Parseval’s identity."
+          "note": "For a periodic triangle wave \\(x.f=|x-\\pi|-\\pi/2\\), the only nonzero Fourier coefficients are \\(a_n=4/(\\pi n^2)\\) for positive odd \\(n\\). Its average is zero.<br><br><strong>The same idea in function spaces.</strong> For a square-integrable periodic function, the sum of the squared lengths of all orthogonal Fourier components equals the squared length of the function (in the integral norm). This is the Pythagorean theorem for Fourier series, known as Parseval’s identity."
         }
       ]
     },
@@ -419,7 +433,8 @@ window.COURSE = {
         {
           "title": "Differentiation becomes a geometric operation.",
           "body": "\n            <p>On the finite-dimensional trigonometric space</p>\\[V_N=\\operatorname{span}\\{1,\\cos x,\\sin x,\\ldots,\\cos Nx,\\sin Nx\\},\\]\n            <p>the operator \\(T=-d^2/dx^2\\) preserves the space. Write \\(x.c_n=\\cos nx\\) and \\(x.s_n=\\sin nx\\); then</p>\\[c_n.T=n^2c_n,\\qquad s_n.T=n^2s_n.\\]\n            <div class=\"definition\"><span class=\"definition-label\">DEFINITION · EIGENFUNCTION</span><p>A nonzero function \\(f\\) in an operator's domain is an eigenfunction if</p>\\[f.T=\\lambda f.\\]</div>\n            <p>In this finite-dimensional setting, the trigonometric basis diagonalizes \\(T\\). Moving to a larger function space will require us to specify the operator's domain and boundary conditions.</p>",
-          "demo": "eigenfunction"
+          "demo": "eigenfunction",
+          "connection": "The same characteristic polynomial occurs in linear differential equations and linear recurrences: exponentials \\(e^{\\lambda x}\\) are eigenvectors of differentiation, and geometric sequences \\(\\lambda^k\\) are eigenvectors of forward shift (for \\(k\\geq0\\), with initial term \\(1\\))."
         },
         {
           "title": "Modes turn evolution into scalar equations.",
@@ -444,7 +459,8 @@ window.COURSE = {
       "sections": [
         {
           "title": "A lattice is built from whole steps.",
-          "body": "<div class=\"definition\"><span class=\"definition-label\">DEFINITION · LATTICE</span><p>For linearly independent vectors \\(u_1,\\ldots,u_k\\) in \\(\\mathbb R^n\\), the lattice they generate is</p>\\[L=\\left\\{\\sum_{i=1}^k z_i u_i:z_i\\in\\mathbb Z\\right\\}.\\]<p>It is discrete in its span. It has full rank when \\(k=n\\).</p></div><p>The familiar square grid is one example. A triangular grid uses two equal-length basis vectors at an angle of \\(\\pi/3\\). Perpendicular coordinates are convenient but are not part of the definition.</p><p>Adding lattice points or taking integer multiples stays in the lattice. Arbitrary real scaling does not. Allowing rational coefficients instead of integers would give a dense set in the span, so it would lose this discreteness.</p><p>The Gram matrix measures lengths and angles in any such basis. Integer coordinates describe which points belong to the lattice; the Gram matrix describes their geometry.</p>"
+          "body": "<div class=\"definition\"><span class=\"definition-label\">DEFINITION · LATTICE</span><p>For linearly independent vectors \\(u_1,\\ldots,u_k\\) in \\(\\mathbb R^n\\), the lattice they generate is</p>\\[L=\\left\\{\\sum_{i=1}^k z_i u_i:z_i\\in\\mathbb Z\\right\\}.\\]<p>It is discrete in its span. It has full rank when \\(k=n\\).</p></div><p>The familiar square grid is one example. A triangular grid uses two equal-length basis vectors at an angle of \\(\\pi/3\\). Perpendicular coordinates are convenient but are not part of the definition.</p><p>Adding lattice points or taking integer multiples stays in the lattice. Arbitrary real scaling does not. Allowing rational coefficients instead of integers would give a dense set in the span, so it would lose this discreteness.</p><p>The Gram matrix measures lengths and angles in any such basis. Integer coordinates describe which points belong to the lattice; the Gram matrix describes their geometry.</p>",
+          "connection": "Polynomials of degree at most \\(n\\) with integer coefficients form a lattice inside the real polynomial space of dimension \\(n+1\\). Replacing integer coefficients by real coefficients fills the whole vector space."
         },
         {
           "title": "The tile’s lattice coordinates carry a Gram matrix.",
