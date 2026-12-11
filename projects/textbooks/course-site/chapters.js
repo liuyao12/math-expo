@@ -165,7 +165,7 @@ window.COURSE = {
             }
           ],
           "openExample": 0,
-          "connection": "Differentiation of \\(a+bx+cx^2\\) is the linear operation \\([a,b,c]\\mapsto[b,2c]\\)."
+          "connection": "<strong>Polynomial differentiation.</strong> The map \\(a+bx+cx^2\\mapsto b+2cx\\) has a rectangular matrix: it sends three coefficients to two."
         },
         {
           "title": "A matrix product is still a row meeting a column.",
@@ -187,7 +187,7 @@ window.COURSE = {
             }
           ],
           "openExample": 0,
-          "connection": "<strong>Functions on the same plane.</strong> On \\(x+y+z=0\\), the three coordinate functions \\(x,y,z\\) span a two-dimensional space of linear functions. The six homogeneous quadratic monomials \\(x^2,xy,xz,y^2,yz,z^2\\) span a three-dimensional space, since \\(z=-x-y\\) leaves only \\(x^2,xy,y^2\\) independent. Allowing polynomials of arbitrary degree gives an infinite-dimensional space."
+          "connection": "<strong>Functions on the same plane.</strong> On \\(x+y+z=0\\), the coordinate functions \\(x,y,z\\) span a two-dimensional space, while the six quadratic monomials span only three dimensions. Restricting polynomials from space to this plane is itself a linear map.<br><a href=\"#operators\">More examples of operators on functions.</a>"
         },
         {
           "title": "Name the vector that survives a coordinate change.",
@@ -203,7 +203,7 @@ window.COURSE = {
             }
           ],
           "openExample": 0,
-          "connection": "Taylor coefficients are coordinates in the basis \\(1,x-a,(x-a)^2,\\ldots\\). Changing the center changes the coordinates, not the polynomial."
+          "connection": "<strong>Polynomial operators.</strong> In the basis \\(1,x,x^2,\\ldots\\), differentiation, multiplication by \\(x\\), and translation are infinite matrices. <a href=\"#operators\">See their matrices and the restriction map.</a> Taylor coefficients are coordinates in the basis \\(1,x-a,(x-a)^2,\\ldots\\)."
         },
         {
           "title": "The Gram matrix records the coordinate directions’ geometry.",
@@ -473,6 +473,16 @@ window.COURSE = {
           "title": "Modes turn evolution into scalar equations.",
           "body": "\n            <p>For the heat equation on a periodic interval, an individual mode evolves as</p>\\[(x,t).u=e^{-n^2t}\\cos nx.\\]\n            <p>Its shape stays the same while its amplitude decreases. Higher-frequency modes decay more quickly. A finite sum evolves by letting each mode follow its own scalar equation.</p>\n            <p>This connects two uses of the same functions: they provide perpendicular directions for approximation and simple modes for an operator.</p>\n            <h3>Beyond this first draft</h3><p>We can now separate addition and scaling from measurement to introduce general vector spaces. Later, composition of invertible maps leads to groups; changing the field leads to finite geometries, coding, and matrix groups.</p>\n            <p>The Fano plane and its matrix symmetries will supply a final motivation for the Sylow theorems, without requiring their proofs.</p>",
           "note": "The later algebraic chapters are planned rather than drafted. They will preserve the same pattern: a concrete example alongside the structure it motivates.<br><br><strong>The same idea in function spaces.</strong> For polynomials, translation by \\(h\\) is exactly \\(I+hD+h^2D^2/2!+\\cdots\\), where \\(D\\) is differentiation and the sum terminates. Taylor’s formula is the exponential of a linear operator."
+        },
+        {
+          "title": "Matrices acting on polynomials",
+          "body": "<p>On the space of all polynomials, use the basis \\(1,x,x^2,\\ldots\\). Each polynomial has only finitely many nonzero coefficients. The matrices below use the column convention before any transposition by the notation switch.</p>\n<p>Differentiation \\(D:f\\mapsto f'\\), multiplication \\(M:f\\mapsto xf\\), and translation \\(T_h:f\\mapsto f(x+h)\\) have matrices</p>\n\\[D=\\begin{pmatrix}0&1&0&0&\\cdots\\\\0&0&2&0&\\cdots\\\\0&0&0&3&\\cdots\\\\0&0&0&0&\\ddots\\\\\\vdots&\\vdots&\\vdots&\\ddots&\\ddots\\end{pmatrix},\\]\n\\[M=\\begin{pmatrix}0&0&0&0&\\cdots\\\\1&0&0&0&\\cdots\\\\0&1&0&0&\\cdots\\\\0&0&1&0&\\ddots\\\\\\vdots&\\vdots&\\vdots&\\ddots&\\ddots\\end{pmatrix},\\]\n\\[T_h=\\begin{pmatrix}1&h&h^2&h^3&\\cdots\\\\0&1&2h&3h^2&\\cdots\\\\0&0&1&3h&\\cdots\\\\0&0&0&1&\\ddots\\\\\\vdots&\\vdots&\\vdots&\\ddots&\\ddots\\end{pmatrix}.\\]\n<p>Each column has finitely many nonzero entries, so these matrices act on finite coefficient lists padded with zeros without convergence problems. For \\(h=1\\) the translation matrix contains binomial coefficients. The product rule says that differentiating \\(xf\\) and subtracting \\(xf'\\) returns \\(f\\). Taylor's formula says that translation is the exponential of differentiation, with a terminating series on each polynomial.</p>",
+          "note": "The matrices are infinite, but every individual polynomial calculation is finite."
+        },
+        {
+          "title": "Maps between function spaces",
+          "body": "<p>Let \\(P\\) be the plane \\(x+y+z=0\\). Restriction sends a polynomial on \\(\\mathbb R^3\\) to a polynomial function on \\(P\\). It respects addition and scaling.</p><p>For homogeneous quadratic polynomials, take the input basis \\(x^2,xy,xz,y^2,yz,z^2\\) and the output basis \\(x^2,xy,y^2\\). Substituting \\(z=-x-y\\) gives the rectangular matrix</p>\n\\[R=\\begin{pmatrix}1&0&-1&0&0&1\\\\0&1&-1&0&-1&2\\\\0&0&0&1&-1&1\\end{pmatrix}.\\]\n<p>For example, \\(xz\\) restricts to \\(-x^2-xy\\). Different input polynomials can give the same output function; every quadratic function on the plane is obtained this way.</p>\n<p>Another map from two-variable polynomials to one-variable polynomials integrates out a variable:</p>\n\\[f(x,y)\\mapsto\\int_0^1 f(x,y)\\,dy,\\qquad x^iy^j\\mapsto\\frac{x^i}{j+1}.\\]\n<p>More generally, a map \\(\\phi:X\\to Y\\) gives a linear map in the opposite direction on all real-valued functions: \\(f\\mapsto f\\circ\\phi\\). Restriction, translation, and reflection are examples. The original map need not be linear.</p>",
+          "note": "A linear map need not preserve the space on which it acts. Restriction and integration can change the underlying domain of the functions."
         }
       ],
       "supplement": true,
