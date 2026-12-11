@@ -326,7 +326,7 @@ for(const chapter of chapters){
       noteAnchors.add(section.anchor);
     }
     const note=passageNotes.textbooks[section.anchor];
-    for(const text of [section.body,note?.body??section.note??'',...(note?.points??[]),section.example?.body||'',...(section.examples||[]).map(example=>example.body||'')]){
+    for(const text of [section.body,note?.body??'',section.note??'',section.connection??'',...(note?.points??[]),section.example?.body||'',...(section.examples||[]).map(example=>example.body||'')]){
       if(/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(text))throw Error(`Control character in ${chapter.id}`);
       for(const match of text.matchAll(/\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]/g)){
         const formula=match[1]??match[2];
