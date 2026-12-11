@@ -7,7 +7,7 @@ window.COURSE = {
     },
     {
       "id": "II",
-      "title": "Inner products and functions"
+      "title": "Inner product spaces"
     },
     {
       "id": "III",
@@ -238,8 +238,8 @@ window.COURSE = {
         },
         {
           "title": "Symmetry supplies an orthogonal basis.",
-          "body": "\n            <p>The finite-dimensional spectral theorem is an especially strong conclusion: a real symmetric matrix admits an orthonormal basis of eigenvectors.</p>\\[M=Q\\Lambda Q^{\\mathsf T},\\qquad Q^{\\mathsf T}Q=I.\\]\n            <p>In those coordinates, a symmetric transformation becomes a diagonal scaling. Orthogonal projection and reflection are examples we already understand: their eigenvalues describe which components are kept, removed, or reversed.</p>\n            <p>In the second part, functions will become vectors and operators will replace matrices. We will look again for shapes whose identity survives an operation.</p>",
-          "note": "Projection onto a nontrivial proper subspace has eigenvalues \\(0\\) and \\(1\\). Reflection across it has eigenvalues \\(1\\) and \\(-1\\). The eigenspaces are the geometric components already visible in the projection animation.<br><br><strong>Example: Fourier series.</strong> Sine and cosine are eigenvectors of \\(-d^2/dx^2\\), with eigenvalue \\(n^2\\) at frequency \\(n\\). Fourier series diagonalize this operator in a space of periodic functions."
+          "body": "\n            <p>The finite-dimensional spectral theorem is an especially strong conclusion: a real symmetric matrix admits an orthonormal basis of eigenvectors.</p>\\[M=Q\\Lambda Q^{\\mathsf T},\\qquad Q^{\\mathsf T}Q=I.\\]\n            <p>In those coordinates, a symmetric transformation becomes a diagonal scaling. Orthogonal projection and reflection are examples we already understand: their eigenvalues describe which components are kept, removed, or reversed.</p>\n            <p>In the second part, we will study the inner product itself and the geometry it supplies independently of coordinates.</p>",
+          "note": "Projection onto a nontrivial proper subspace has eigenvalues \\(0\\) and \\(1\\). Reflection across it has eigenvalues \\(1\\) and \\(-1\\). The eigenspaces are the geometric components already visible in the projection animation.<br><br><strong>Example: Fourier series.</strong> Sine and cosine are eigenvectors of \\(-d^2/dx^2\\), with eigenvalue \\(n^2\\) at frequency \\(n\\). Fourier series diagonalize this operator in a space of periodic functions. <a href=\"#operators\">Optional example: eigenfunctions and modes.</a>"
         }
       ]
     },
@@ -259,7 +259,7 @@ window.COURSE = {
         "Projections",
         "Signed area and wedge products"
       ],
-      "intro": "The coordinate chapter separated a vector from its different numerical descriptions. We now ask what structure makes lengths, angles, and projections work in any such space. The definition gathers rules we already know from rows and matrices; the plane and sphere keep the geometry in view, while functions test how far it extends.",
+      "intro": "The coordinate chapter separated a vector from its different numerical descriptions. We now ask what structure makes lengths, angles, and projections work in any such space. The definition gathers rules we already know from rows and matrices; the plane and sphere keep the geometry in view.",
       "sections": [
         {
           "title": "Define the structure, independently of coordinates.",
@@ -375,7 +375,7 @@ window.COURSE = {
             },
             {
               "title": "Functions on an interval",
-              "body": "\n<p>Take \\(f=\\sin\\) and \\(g=\\cos\\) on \\([0,\\pi]\\). They are perpendicular, each with squared length \\(\\pi/2\\). For any continuous function \\(h\\), its components along these two directions are</p>\n\\[a=\\frac{\\langle h,f\\rangle}{\\langle f,f\\rangle}=\\frac2\\pi\\int_0^\\pi h(t)\\sin t\\,dt,\\]\n\\[b=\\frac{\\langle h,g\\rangle}{\\langle g,g\\rangle}=\\frac2\\pi\\int_0^\\pi h(t)\\cos t\\,dt.\\]\n<p>The projection is \\(a\\sin+b\\cos\\). The remaining function is perpendicular to both directions. For example, if \\(h(t)=2\\sin t+3\\cos t+\\cos 3t\\), its two retained components are \\(2\\sin t\\) and \\(3\\cos t\\), and its residual is \\(\\cos 3t\\).</p>\n<p>On a full period \\([0,2\\pi]\\), the constant function and all the sine and cosine modes of positive integer frequency are mutually perpendicular. Retaining more of these components gives the successive Fourier approximations.</p>\n<details><summary>The interval supplies part of the geometry</summary><p>On \\([0,\\pi/2]\\), the sine/cosine pairing is \\(1/2\\). They are no longer orthogonal.</p></details>\n"
+              "body": "\n<p>Take \\(f=\\sin\\) and \\(g=\\cos\\) on \\([0,\\pi]\\). They are perpendicular, each with squared length \\(\\pi/2\\). For any continuous function \\(h\\), its components along these two directions are</p>\n\\[a=\\frac{\\langle h,f\\rangle}{\\langle f,f\\rangle}=\\frac2\\pi\\int_0^\\pi h(t)\\sin t\\,dt,\\]\n\\[b=\\frac{\\langle h,g\\rangle}{\\langle g,g\\rangle}=\\frac2\\pi\\int_0^\\pi h(t)\\cos t\\,dt.\\]\n<p>The projection is \\(a\\sin+b\\cos\\). The remaining function is perpendicular to both directions. For example, if \\(h(t)=2\\sin t+3\\cos t+\\cos 3t\\), its two retained components are \\(2\\sin t\\) and \\(3\\cos t\\), and its residual is \\(\\cos 3t\\).</p>\n<p>On a full period \\([0,2\\pi]\\), the constant function and all the sine and cosine modes of positive integer frequency are mutually perpendicular. Retaining more of these components gives the successive Fourier approximations. <a href=\"#fourier\">Optional example: Fourier approximation.</a></p>\n<details><summary>The interval supplies part of the geometry</summary><p>On \\([0,\\pi/2]\\), the sine/cosine pairing is \\(1/2\\). They are no longer orthogonal.</p></details>\n"
             }
           ],
           "openExample": 2
@@ -389,62 +389,9 @@ window.COURSE = {
       ]
     },
     {
-      "id": "fourier",
-      "part": "II",
-      "number": "08",
-      "short": "Projection becomes Fourier",
-      "title": "Approximation is<br>a geometric operation.",
-      "subtitle": "Use a finite family of perpendicular functions as directions. Fourier coefficients are projection coordinates.",
-      "concepts": [
-        "Fourier coefficients",
-        "Gram matrix",
-        "Finite projections"
-      ],
-      "intro": "The nearest-point construction returns in a new setting. Replace a plane by a finite-dimensional space of functions, and replace the dot product by an integral.",
-      "sections": [
-        {
-          "title": "The projection equations survive unchanged.",
-          "body": "<p>For this chapter, use the full-period interval \\([0,2\\pi]\\) and its integral inner product. The squared lengths of sine and cosine are now \\(\\pi\\), rather than \\(\\pi/2\\) as in the preceding chapter.</p>\n            <p>For independent functions \\(u_1,\\ldots,u_k\\), the best approximation \\(p=\\sum_jc_ju_j\\), in the integral norm, satisfies the same matrix equations. Use the coefficient list \\(a=[c_1,\\ldots,c_k]\\), measurement list \\(b\\), and their matrices \\(C,D\\) as in the finite-dimensional chapter:</p>\\[GC=D,\\qquad G_{ij}=\\langle u_i,u_j\\rangle,\\qquad b_i=\\langle u_i,f\\rangle.\\]\n            <p>For the trigonometric family \\(1,\\cos x,\\sin x,\\ldots,\\cos Nx,\\sin Nx\\), the Gram matrix is diagonal:</p>\\[G=\\operatorname{diag}(2\\pi,\\pi,\\pi,\\ldots,\\pi,\\pi).\\]\n            <p>The resulting projection is</p>\\[x.(f.P_N)=\\frac{a_0}{2}+\\sum_{n=1}^{N}\\bigl(a_n\\cos nx+b_n\\sin nx\\bigr),\\]\n            \\[a_n=\\frac1\\pi\\int_0^{2\\pi}(x.f)\\cos nx\\,dx,\\qquad b_n=\\frac1\\pi\\int_0^{2\\pi}x.f\\sin nx\\,dx.\\]\n            <p>The constant direction has squared length \\(2\\pi\\), which accounts for the factor \\(a_0/2\\).</p>",
-          "demo": "fourier"
-        },
-        {
-          "title": "Finite projection first. Infinite expansion next.",
-          "body": "\n            <p>Every finite partial sum is an ordinary projection onto a finite-dimensional subspace. Its residual is perpendicular to every retained mode.</p>\\[\\|f\\|^2=\\|f.P_N\\|^2+\\|f-f.P_N\\|^2.\\]\n            <p>As the approximation spaces grow, the projection error cannot increase. This is already a rigorous geometric statement, without resolving every question about infinite series.</p>\n            <div class=\"observation\"><span class=\"observation-label\">CONVERGENCE NEEDS ITS OWN QUESTION</span><p>Convergence in the integral norm, pointwise convergence, and uniform convergence are different claims. An infinite orthogonal expansion also differs from a finite algebraic basis expansion.</p></div>\n            <p>The side example approximates a continuous periodic triangle wave. Further examples can explore discontinuities and introduce the space of square-integrable functions, with functions equal almost everywhere identified.</p>",
-          "note": "For a periodic triangle wave \\(x.f=|x-\\pi|-\\pi/2\\), the only nonzero Fourier coefficients are \\(a_n=4/(\\pi n^2)\\) for positive odd \\(n\\). Its average is zero.<br><br><strong>The same idea in function spaces.</strong> For a square-integrable periodic function, the sum of the squared lengths of all orthogonal Fourier components equals the squared length of the function (in the integral norm). This is the Pythagorean theorem for Fourier series, known as Parseval’s identity."
-        }
-      ]
-    },
-    {
-      "id": "operators",
-      "part": "II",
-      "number": "09",
-      "short": "Eigenfunctions and modes",
-      "title": "A shape that<br>keeps its identity.",
-      "subtitle": "Return to eigenvectors through operators on functions. The same modes used for approximation can have simple dynamics.",
-      "concepts": [
-        "Linear operators",
-        "Eigenfunctions",
-        "Independent modes"
-      ],
-      "intro": "An eigenvector retains its direction under a map. An eigenfunction retains its shape under an operator, changing only by a scalar factor.",
-      "sections": [
-        {
-          "title": "Differentiation becomes a geometric operation.",
-          "body": "\n            <p>On the finite-dimensional trigonometric space</p>\\[V_N=\\operatorname{span}\\{1,\\cos x,\\sin x,\\ldots,\\cos Nx,\\sin Nx\\},\\]\n            <p>the operator \\(T=-d^2/dx^2\\) preserves the space. Write \\(x.c_n=\\cos nx\\) and \\(x.s_n=\\sin nx\\); then</p>\\[c_n.T=n^2c_n,\\qquad s_n.T=n^2s_n.\\]\n            <div class=\"definition\"><span class=\"definition-label\">DEFINITION · EIGENFUNCTION</span><p>A nonzero function \\(f\\) in an operator's domain is an eigenfunction if</p>\\[f.T=\\lambda f.\\]</div>\n            <p>In this finite-dimensional setting, the trigonometric basis diagonalizes \\(T\\). Moving to a larger function space will require us to specify the operator's domain and boundary conditions.</p>",
-          "demo": "eigenfunction",
-          "connection": "Exponentials are eigenvectors of differentiation; geometric sequences are eigenvectors of shift. Hence characteristic polynomials occur in both differential equations and recurrences."
-        },
-        {
-          "title": "Modes turn evolution into scalar equations.",
-          "body": "\n            <p>For the heat equation on a periodic interval, an individual mode evolves as</p>\\[(x,t).u=e^{-n^2t}\\cos nx.\\]\n            <p>Its shape stays the same while its amplitude decreases. Higher-frequency modes decay more quickly. A finite sum evolves by letting each mode follow its own scalar equation.</p>\n            <p>This connects two uses of the same functions: they provide perpendicular directions for approximation and simple modes for an operator.</p>\n            <h3>Beyond this first draft</h3><p>We can now separate addition and scaling from measurement to introduce general vector spaces. Later, composition of invertible maps leads to groups; changing the field leads to finite geometries, coding, and matrix groups.</p>\n            <p>The Fano plane and its matrix symmetries will supply a final motivation for the Sylow theorems, without requiring their proofs.</p>",
-          "note": "The later algebraic chapters are planned rather than drafted. They will preserve the same pattern: a concrete example alongside the structure it motivates.<br><br><strong>The same idea in function spaces.</strong> For polynomials, translation by \\(h\\) is exactly \\(I+hD+h^2D^2/2!+\\cdots\\), where \\(D\\) is differentiation and the sum terminates. Taylor’s formula is the exponential of a linear operator."
-        }
-      ]
-    },
-    {
       "id": "lattices",
       "part": "III",
-      "number": "10",
+      "number": "08",
       "short": "Lattices and a four-dimensional tile",
       "title": "Discrete points.<br>A space underneath.",
       "subtitle": "A lattice retains the geometry of its ambient space but restricts the allowed coordinates to integers. The hat and turtle meet here, on a four-dimensional lattice.",
@@ -470,7 +417,65 @@ window.COURSE = {
           "body": "<p>Write the Cartesian coordinate list of a point as \\(x=[x_1,x_2,x_3,x_4]\\). The screen map \\(m_\\theta\\) sends this list to</p>\\[x.m_\\theta=[(\\cos\\theta)x_1+(\\sin\\theta)x_3,(\\cos\\theta)x_2+(\\sin\\theta)x_4].\\]<p>In orthonormal Cartesian coordinates, \\([x.m_\\theta]^{\\mathsf T}=M_\\theta[x]^{\\mathsf T}\\). Its matrix is</p>\\[M_\\theta=\\begin{pmatrix}\\cos\\theta&0&\\sin\\theta&0\\\\0&\\cos\\theta&0&\\sin\\theta\\end{pmatrix}.\\]<p>The same fixed boundary gives the hat at \\(\\theta=\\pi/3\\) and the turtle at \\(\\theta=\\pi/6\\). Its fourteen vertices span four dimensions. A rigid three-dimensional model cannot preserve all of their Euclidean distances.</p><div class=\"definition\"><span class=\"definition-label\">A PROJECTION AND ITS SCREEN COORDINATES</span><p><span data-row-copy=\"The columns of\" data-column-copy=\"The rows of\"></span> \\(M_\\theta\\) are orthonormal, so \\(M_\\theta M_\\theta^{\\mathsf T}=I_2\\). The orthogonal projection within \\(\\mathbb R^4\\) is</p>\\[\\Pi_\\theta=M_\\theta^{\\mathsf T}M_\\theta.\\]<p>The rectangular map \\(M_\\theta\\) records that projection in an orthonormal basis of the viewing plane.</p></div><p>The lift follows <a href=\"https://www.math.univ-toulouse.fr/~cheritat/2023-monotile/4D-lift/index.html\" target=\"_blank\" rel=\"noopener\">Nan Ma and Arnaud Chéritat</a>. Here we use the fixed boundary from <a href=\"https://liuyao12.github.io/geometric-tree-search/apps/hat-turtle-projection/?view=tile\" target=\"_blank\" rel=\"noopener\">the existing hat–turtle construction</a>.</p><p>Use <em>Hat</em> and <em>Turtle</em> to turn the viewing plane smoothly, or play the whole transition. The live matrix gives the same map used to place every dot and every boundary vertex.</p>\n<div class=\"observation\"><span class=\"observation-label\">A DENSE IMAGE DOES NOT REQUIRE A DENSE LATTICE</span><p>For this lattice, put \\(t=\\tan\\theta/\\sqrt3\\). A rational value of \\(t\\) gives a discrete lattice image; an irrational value gives an image dense in the plane. Hat and turtle have \\(t=1\\) and \\(t=1/3\\). They are not the only exceptions: the <em>Other lattice view</em> button uses \\(t=1/2\\), at an angle of about \\(40.9^\\circ\\).</p></div>\n<details class=\"tile-math-note\"><summary>Why the rational slope matters</summary><p>After dividing the projected coordinates by \\(\\cos\\theta\\) and expressing them in the first triangular basis, a lattice point has coordinates</p>\\[\\bigl(p+t(r-s),\\ q+t(r+2s)\\bigr).\\]<p>For rational \\(t\\), these lie in a grid with a fixed common denominator. For irrational \\(t\\), the image contains all pairs whose coordinates belong to \\(\\mathbb Z+3t\\mathbb Z\\), which is dense in \\(\\mathbb R\\). The displayed dots are always a finite sample; increasing the sample can suggest this density but cannot prove it.</p></details>\n<p>The two perpendicular coordinates are</p>\\[x.n_\\theta=[-(\\sin\\theta)x_1+(\\cos\\theta)x_3,-(\\sin\\theta)x_2+(\\cos\\theta)x_4].\\]\n<p>The lower view shows these hidden coordinates relative to the tile’s center. A round window selects a thickened affine viewing plane in the original space; the opacity falls smoothly with perpendicular distance from its center. Move or narrow the window and watch different lattice points come forward.</p><p>The lifted boundary spans four dimensions, so it is not contained in a single affine plane. The initial window is thick enough to include all its vertices. Keeping a bounded window gives a locally finite selection of projected points, even when the image of the entire lattice is dense. The fading display is a soft illustration of this selection, not a reconstruction of a full hat tiling.</p>",
           "demo": "hat-turtle"
         }
-      ]
+      ],
+      "optional": true
+    },
+    {
+      "id": "fourier",
+      "part": "supplement",
+      "number": "08",
+      "short": "Projection becomes Fourier",
+      "title": "Approximation is<br>a geometric operation.",
+      "subtitle": "Use a finite family of perpendicular functions as directions. Fourier coefficients are projection coordinates.",
+      "concepts": [
+        "Fourier coefficients",
+        "Gram matrix",
+        "Finite projections"
+      ],
+      "intro": "The nearest-point construction returns in a new setting. Replace a plane by a finite-dimensional space of functions, and replace the dot product by an integral.",
+      "sections": [
+        {
+          "title": "The projection equations survive unchanged.",
+          "body": "<p>For this chapter, use the full-period interval \\([0,2\\pi]\\) and its integral inner product. The squared lengths of sine and cosine are now \\(\\pi\\), rather than \\(\\pi/2\\) as in the preceding chapter.</p>\n            <p>For independent functions \\(u_1,\\ldots,u_k\\), the best approximation \\(p=\\sum_jc_ju_j\\), in the integral norm, satisfies the same matrix equations. Use the coefficient list \\(a=[c_1,\\ldots,c_k]\\), measurement list \\(b\\), and their matrices \\(C,D\\) as in the finite-dimensional chapter:</p>\\[GC=D,\\qquad G_{ij}=\\langle u_i,u_j\\rangle,\\qquad b_i=\\langle u_i,f\\rangle.\\]\n            <p>For the trigonometric family \\(1,\\cos x,\\sin x,\\ldots,\\cos Nx,\\sin Nx\\), the Gram matrix is diagonal:</p>\\[G=\\operatorname{diag}(2\\pi,\\pi,\\pi,\\ldots,\\pi,\\pi).\\]\n            <p>The resulting projection is</p>\\[x.(f.P_N)=\\frac{a_0}{2}+\\sum_{n=1}^{N}\\bigl(a_n\\cos nx+b_n\\sin nx\\bigr),\\]\n            \\[a_n=\\frac1\\pi\\int_0^{2\\pi}(x.f)\\cos nx\\,dx,\\qquad b_n=\\frac1\\pi\\int_0^{2\\pi}x.f\\sin nx\\,dx.\\]\n            <p>The constant direction has squared length \\(2\\pi\\), which accounts for the factor \\(a_0/2\\).</p>",
+          "demo": "fourier"
+        },
+        {
+          "title": "Finite projection first. Infinite expansion next.",
+          "body": "\n            <p>Every finite partial sum is an ordinary projection onto a finite-dimensional subspace. Its residual is perpendicular to every retained mode.</p>\\[\\|f\\|^2=\\|f.P_N\\|^2+\\|f-f.P_N\\|^2.\\]\n            <p>As the approximation spaces grow, the projection error cannot increase. This is already a rigorous geometric statement, without resolving every question about infinite series.</p>\n            <div class=\"observation\"><span class=\"observation-label\">CONVERGENCE NEEDS ITS OWN QUESTION</span><p>Convergence in the integral norm, pointwise convergence, and uniform convergence are different claims. An infinite orthogonal expansion also differs from a finite algebraic basis expansion.</p></div>\n            <p>The side example approximates a continuous periodic triangle wave. Further examples can explore discontinuities and introduce the space of square-integrable functions, with functions equal almost everywhere identified.</p>",
+          "note": "For a periodic triangle wave \\(x.f=|x-\\pi|-\\pi/2\\), the only nonzero Fourier coefficients are \\(a_n=4/(\\pi n^2)\\) for positive odd \\(n\\). Its average is zero.<br><br><strong>The same idea in function spaces.</strong> For a square-integrable periodic function, the sum of the squared lengths of all orthogonal Fourier components equals the squared length of the function (in the integral norm). This is the Pythagorean theorem for Fourier series, known as Parseval’s identity."
+        }
+      ],
+      "supplement": true,
+      "returnTo": "inner-products"
+    },
+    {
+      "id": "operators",
+      "part": "supplement",
+      "number": "09",
+      "short": "Eigenfunctions and modes",
+      "title": "A shape that<br>keeps its identity.",
+      "subtitle": "Return to eigenvectors through operators on functions. The same modes used for approximation can have simple dynamics.",
+      "concepts": [
+        "Linear operators",
+        "Eigenfunctions",
+        "Independent modes"
+      ],
+      "intro": "An eigenvector retains its direction under a map. An eigenfunction retains its shape under an operator, changing only by a scalar factor.",
+      "sections": [
+        {
+          "title": "Differentiation becomes a geometric operation.",
+          "body": "\n            <p>On the finite-dimensional trigonometric space</p>\\[V_N=\\operatorname{span}\\{1,\\cos x,\\sin x,\\ldots,\\cos Nx,\\sin Nx\\},\\]\n            <p>the operator \\(T=-d^2/dx^2\\) preserves the space. Write \\(x.c_n=\\cos nx\\) and \\(x.s_n=\\sin nx\\); then</p>\\[c_n.T=n^2c_n,\\qquad s_n.T=n^2s_n.\\]\n            <div class=\"definition\"><span class=\"definition-label\">DEFINITION · EIGENFUNCTION</span><p>A nonzero function \\(f\\) in an operator's domain is an eigenfunction if</p>\\[f.T=\\lambda f.\\]</div>\n            <p>In this finite-dimensional setting, the trigonometric basis diagonalizes \\(T\\). Moving to a larger function space will require us to specify the operator's domain and boundary conditions.</p>",
+          "demo": "eigenfunction",
+          "connection": "Exponentials are eigenvectors of differentiation; geometric sequences are eigenvectors of shift. Hence characteristic polynomials occur in both differential equations and recurrences."
+        },
+        {
+          "title": "Modes turn evolution into scalar equations.",
+          "body": "\n            <p>For the heat equation on a periodic interval, an individual mode evolves as</p>\\[(x,t).u=e^{-n^2t}\\cos nx.\\]\n            <p>Its shape stays the same while its amplitude decreases. Higher-frequency modes decay more quickly. A finite sum evolves by letting each mode follow its own scalar equation.</p>\n            <p>This connects two uses of the same functions: they provide perpendicular directions for approximation and simple modes for an operator.</p>\n            <h3>Beyond this first draft</h3><p>We can now separate addition and scaling from measurement to introduce general vector spaces. Later, composition of invertible maps leads to groups; changing the field leads to finite geometries, coding, and matrix groups.</p>\n            <p>The Fano plane and its matrix symmetries will supply a final motivation for the Sylow theorems, without requiring their proofs.</p>",
+          "note": "The later algebraic chapters are planned rather than drafted. They will preserve the same pattern: a concrete example alongside the structure it motivates.<br><br><strong>The same idea in function spaces.</strong> For polynomials, translation by \\(h\\) is exactly \\(I+hD+h^2D^2/2!+\\cdots\\), where \\(D\\) is differentiation and the sum terminates. Taylor’s formula is the exponential of a linear operator."
+        }
+      ],
+      "supplement": true,
+      "returnTo": "eigenvectors"
     }
   ]
 };
