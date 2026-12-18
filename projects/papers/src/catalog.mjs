@@ -1,3 +1,4 @@
+import {twentiethWorks,twentiethPeople,twentiethBibliography,twentiethEnglish,twentiethCitations} from './twentieth-century-catalog.mjs';
 import {weyl1913Work,weyl1913Bibliography,weyl1913Citations,weyl1913People} from './weyl-1913.mjs';
 import {weilWorks,weilPeople,weilConcepts,weilBibliography,weilCitations,weilExternalReferences} from './weil-catalog.mjs';
 import {rhStatusNote} from './riemann-hypothesis-status.mjs';
@@ -25,7 +26,7 @@ import {conceptsBridges} from './euler-1741-catalog.mjs';
 import {peopleResidues,conceptsResidues,externalReferencesResidues} from './euler-1761-catalog.mjs';
 englishSources['riemann-1851']=english1851;
 englishSources['riemann-1857']=english1857;
-Object.assign(englishSources,englishPoincare,representationEnglish);
+Object.assign(englishSources,englishPoincare,representationEnglish,twentiethEnglish);
 Object.assign(englishSources,englishEulerMore);
 Object.assign(englishSources,englishLogarithms);
 const m = String.raw;
@@ -51,6 +52,7 @@ worksPoincare.find(w=>w.id==='poincare-1902-surfaces').citationChecked='26 Octob
 // A work record exists independently of whether we have edited its text.
 // Titles are our English renderings; original titles identify the source edition.
 export const works = [
+  ...twentiethWorks,
   weyl1913Work,
   littlewoodWork,
   ...weilWorks,
@@ -170,6 +172,13 @@ export const people = [
   {id:'clifford',name:'William Kingdon Clifford',note:'Translator of the geometry lecture into English in 1873. The complete reading’s modern-English revision is based on that public-domain translation.',source:'https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Geom/WKCGeom.html',bibliography:[{title:'On the hypotheses which lie at the bases of geometry · English translation, Nature, 1873',url:'https://www.maths.tcd.ie/pub/HistMath/People/Riemann/Geom/WKCGeom.html'}]},
 ];
 
+// Retain established person IDs and merge the new bibliography into their profiles.
+for(const person of twentiethPeople){
+ const existing=people.find(p=>p.id===person.id);
+ if(existing){existing.note=person.note;existing.source=person.source;}
+ else people.push(person);
+}
+
 const existingWeierstrass=people.find(p=>p.id==='weierstrass');
 existingWeierstrass.note+=' '+weierstrass1857.note;
 existingWeierstrass.bibliography=[...(existingWeierstrass.bibliography??[]),...weierstrass1857.bibliography];
@@ -177,6 +186,7 @@ existingWeierstrass.bibliography=[...(existingWeierstrass.bibliography??[]),...w
 // Only direct, checked work-to-work citations belong here. Reverse lists are
 // derived from these edges; related works and editorial sources stay separate.
 export const citations = [
+  ...twentiethCitations,
   ...weyl1913Citations,
   ...weilCitations,
   ...representationCitations,
@@ -250,6 +260,7 @@ export const concepts = [
 ];
 
 export const bibliographicFields = {
+  ...twentiethBibliography,
   'weyl-1913':weyl1913Bibliography,
   'littlewood-1914':{type:'article',journal:'Comptes rendus hebdomadaires des séances de l’Académie des sciences',volume:'158',pages:'1869--1872',month:'June',note:'Session of 22 June 1914'},
   ...weilBibliography,

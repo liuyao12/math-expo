@@ -1,3 +1,4 @@
+import './check-twentieth-century.mjs';
 import './check-parallel-reader.mjs';
 import './check-mangoldt-1895.mjs';
 import './check-reading-links.mjs';

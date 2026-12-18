@@ -1,3 +1,4 @@
+import {twentiethWorks} from './twentieth-century-catalog.mjs';
 // Coverage concerns the primary text available in this site's modern-English reading.
 // It is independent of linked translations, commentary, proof repair, and formal verification.
 // Explicit scope entries prevent a chapter from being mistaken for a whole book.
@@ -33,10 +34,11 @@ export const textCoveragePolicy = {
 };
 export const textCoverage = Object.fromEntries([
   ...Object.entries(completeScopes).map(([id,scope])=>[id,{status:'complete',percent:100,approximate:false,scope,available:scope,basis:'Complete modern-English rendering within the scope stated for this record; see Sources & edition for collation and proof limitations.',checked:'2026-10-26'}]),
-  ...queued.map(id=>[id,{status:'not-started',percent:0,approximate:false,scope:'The complete work identified by this bibliographic record.',available:'No primary text is rendered on site yet.',basis:'External original texts, English translations, abstracts, and bibliographic summaries are excluded.',checked:'2026-10-26'}]),
+  ...[...queued,...twentiethWorks.map(w=>w.id)].map(id=>[id,{status:'not-started',percent:0,approximate:false,scope:'The complete work identified by this bibliographic record.',available:'No primary text is rendered on site yet.',basis:'External original texts, English translations, abstracts, and bibliographic summaries are excluded.',checked:'2026-10-26'}]),
   ['weyl-1913',{status:'partial',percent:5,approximate:true,scope:'The complete 1913 first German edition, including its preface, §§1–21, index, and final corrections.',available:'The complete preface and introduction (pp. V–IX), §1 (pp. 1–5), and original contents. §§2–21, index, and corrections remain untranslated.',basis:'Approximate source-page coverage: five preface pages and roughly four pages of §1 relative to the preface and approximately 170 numbered pages. Contents alone is excluded. This is a rough page-based estimate, not a character-count audit.',evidence:'weyl-1913/source-evidence.json',checked:'2026-12-07'}],
   ['cartan-1913',{status:'partial',percent:cartanSource.coverage.percent,approximate:true,scope:'The complete memoir, printed pp. 53–96.',available:'The introduction and Sections I–XIII (§§1–35), printed pp. 53–85, including all fifteen author footnotes in that extent. Sections XIV–XXII are not yet rendered.',basis:cartanSource.coverage.method,evidence:'cartan-1913/source-evidence.json',checked:'2026-10-26'}]
 ]);
+for(const w of twentiethWorks)Object.assign(textCoverage[w.id],{available:'Original Math Expo reading guide and external sources only; no primary text is rendered on site.',basis:'The guide, source links, and external translations are excluded from text coverage. Full-text reuse rights and an independent edition must be established separately.',checked:'2026-12-18'});
 for(const id of ['weil-1949','goresky-2018'])Object.assign(textCoverage[id],{available:id==='weil-1949'?'Complete external English original linked; on-site editorial guide and examples. The primary text has not been transcribed here.':'Publisher’s complete English essay linked; no on-site transcription.',basis:'External document viewers, source links, editorial guides, and commentary are excluded from primary-text coverage. A full HTML reuse license was not established.',checked:'2026-10-30'});
 textCoverage['littlewood-1914'].checked='2026-11-20';
 Object.assign(textCoverage['mangoldt-1895'],{checked:'2026-11-20',evidence:'mangoldt-1895/source-evidence.json'});

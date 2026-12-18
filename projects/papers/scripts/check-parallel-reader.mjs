@@ -14,7 +14,7 @@ for(const c of authoredCommentaries){
  for(const id of c.works)assert(works.some(w=>w.id===id));
 }
 assert.equal(authoredCommentaries.find(c=>c.id==='stillwell-2010').works.length,7);
-assert.equal(citations.length,30);
+assert.equal(citations.length,32);
 assert(citations.some(c=>c.from==='weyl-1913'&&c.to==='riemann-1857'&&c.anchor==='w13-continuation'));
 assert(!authoredCommentaries.some(c=>c.id==='tao-2013'));
 assert(furtherReading.some(c=>c.id==='tao-2013'));
