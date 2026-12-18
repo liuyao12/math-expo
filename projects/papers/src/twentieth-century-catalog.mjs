@@ -37,10 +37,10 @@ export const twentiethWorks = [
     ],
     "year": 1964,
     "title": "Coexistence of cycles of a continuous map of the line into itself",
-    "originalTitle": "Сосуществование циклов непрерывного отображения прямой в себя",
+    "originalTitle": "Сосуществование циклов непрерывного преобразования прямой в себя",
     "language": "Russian",
     "publication": "Ukrainskii Matematicheskii Zhurnal 16, no. 1 (1964), pp. 61–71.",
-    "summary": "The ordering of periods forced by a continuous real interval map, preceding the later period-three formulation of chaos.",
+    "summary": "The ordering of periods forced by a continuous map of the real line, preceding the later period-three formulation of chaos.",
     "links": [
       {
         "label": "Original publication and translation history · author’s bibliography",
@@ -49,11 +49,15 @@ export const twentiethWorks = [
       {
         "label": "Ordering and 1995 English translation reference · Scholarpedia",
         "url": "https://www.scholarpedia.org/article/Sharkovsky_ordering"
+      },
+      {
+        "label": "Original first page reproduced · author’s lecture slides",
+        "url": "https://imath.kyiv.ua/~asharkov/talks/ordering_combinatorial_dynamics.pdf"
       }
     ],
     "editorialGuide": {
       "subject": "dynamical systems",
-      "body": "<p>The objects are continuous maps of a real interval into itself and their periodic orbits. “Period” means least period: a fixed point also satisfies an equation for a higher iterate, but does not thereby become an orbit of that higher least period.</p><p>The paper orders the positive integers so that the existence of a cycle of one period forces cycles of all later periods in that ordering. This explains why a cycle of period three forces every positive integer period. It is a statement about existence of periodic orbits, not a claim that every orbit is irregular. [[work:li-yorke-1975|The later paper by Li and Yorke]] adds a different, scrambled-set formulation; the two conclusions should be read separately.</p>",
+      "body": "<p>The objects are continuous maps of the real line into itself and their periodic orbits. “Period” means least period: a fixed point also satisfies an equation for a higher iterate, but does not thereby become an orbit of that higher least period.</p><p>The paper orders the positive integers so that the existence of a cycle of one period forces cycles of all later periods in that ordering. This explains why a cycle of period three forces every positive integer period. It is a statement about existence of periodic orbits, not a claim that every orbit is irregular. [[work:li-yorke-1975|The later paper by Li and Yorke]] adds a different, scrambled-set formulation; the two conclusions should be read separately.</p>",
       "rights": "The original is linked for consultation. Permission to reproduce its full text or an English translation here has not been established; this page contains our own reading guide, not the primary text.",
       "checked": "2026-12-18"
     }
@@ -220,6 +224,10 @@ export const twentiethWorks = [
       {
         "label": "Bibliographic cross-check · Stacks Project",
         "url": "https://stacks.math.columbia.edu/bibliography/FAC"
+      },
+      {
+        "label": "English translation · Milne’s Documents",
+        "url": "https://www.jmilne.org/math/Documents/fac.pdf"
       }
     ],
     "editorialGuide": {
@@ -468,6 +476,10 @@ export const twentiethWorks = [
       {
         "label": "Original French and checked bibliography · Numdam",
         "url": "https://numdam.org/articles/10.1007/BF02684373/"
+      },
+      {
+        "label": "English translation · Milne’s Documents",
+        "url": "https://www.jmilne.org/math/Documents/DeligneWeilI.pdf"
       }
     ],
     "editorialGuide": {
@@ -515,7 +527,7 @@ export const twentiethWorks = [
     "title": "The fundamental group of the projective line minus three points",
     "originalTitle": "Le groupe fondamental de la droite projective moins trois points",
     "language": "French",
-    "publication": "Galois Groups over \\(\\mathbb Q\\), Mathematical Sciences Research Institute Publications 16 (1989).",
+    "publication": "Galois Groups over \\(\\mathbb Q\\), Mathematical Sciences Research Institute Publications 16 (1989), pp. 79–297.",
     "summary": "The punctured projective line as a meeting point for fundamental groups, arithmetic Galois actions, unipotent constructions, and mixed structures.",
     "links": [
       {
@@ -525,6 +537,10 @@ export const twentiethWorks = [
       {
         "label": "Original text · author’s IAS scan",
         "url": "https://publications.ias.edu/sites/default/files/61_LeGroupeFondamentalDroite.pdf"
+      },
+      {
+        "label": "English translation of §§5–6 only · Milne’s Documents",
+        "url": "https://www.jmilne.org/math/Documents/Deligne1989.pdf"
       }
     ],
     "editorialGuide": {
@@ -748,7 +764,7 @@ export const twentiethPeople = [
   {
     "id": "sharkovsky",
     "name": "Oleksandr Mykolaiovych Sharkovsky",
-    "note": "The selected paper orders the periods possible for continuous real interval maps. Also indexed as A. N. Sharkovskii.",
+    "note": "The selected paper orders the periods possible for continuous self-maps of the real line. Also indexed as A. N. Sharkovskii.",
     "source": "https://www.imath.kiev.ua/~asharkov/publications.html"
   },
   {
@@ -966,7 +982,8 @@ export const twentiethBibliography = {
     "volume": "16",
     "booktitle": "Galois Groups over \\(\\mathbb Q\\)",
     "series": "Mathematical Sciences Research Institute Publications",
-    "publisher": "Springer"
+    "publisher": "Springer",
+    "pages": "79--297"
   },
   "milnor-1956": {
     "type": "article",
@@ -1291,6 +1308,39 @@ export const twentiethEnglish = {
     "checked": "2026-12-18",
     "scope": "Coexistence of cycles of a continuous map of the line into itself, International Journal of Bifurcation and Chaos 5 (1995), pp. 1263–1273.",
     "note": "The English publication is identified in the author’s bibliography and the Scholarpedia account. The complete translation and translator credit have not yet been inspected; it is not counted as verified English access."
+  },
+  "serre-1955": {
+    "status": "inspected",
+    "translator": "Piotr Achinger and Łukasz Krupa; revised by J. S. Milne",
+    "dateLabel": "25 October 2024",
+    "format": "PDF",
+    "url": "https://www.jmilne.org/math/Documents/fac.pdf",
+    "evidenceUrl": "https://www.jmilne.org/math/Documents/index.html",
+    "checked": "2026-12-18",
+    "scope": "Complete FAC translation, 80 PDF pages, including the introduction, three chapters, and bibliography.",
+    "note": "The opening credits the earlier Achinger–Krupa translation and identifies this as a revision. The contents and credits were inspected; the full translation has not been collated against the French. No permission for full HTML republication has been established."
+  },
+  "deligne-1974": {
+    "status": "inspected",
+    "translator": "Evgeny Goncharov; revised version by J. S. Milne",
+    "dateLabel": "24 October 2021",
+    "format": "PDF",
+    "url": "https://www.jmilne.org/math/Documents/DeligneWeilI.pdf",
+    "evidenceUrl": "https://www.jmilne.org/math/Documents/index.html",
+    "checked": "2026-12-18",
+    "scope": "Complete Weil I translation, 31 PDF pages with all eight numbered sections.",
+    "note": "The opening identifies Goncharov’s translation as its basis and dates this version. The full mathematical text has not been collated against the French. No permission for full HTML republication has been established."
+  },
+  "deligne-1989": {
+    "status": "inspected",
+    "translator": "J. S. Milne",
+    "dateLabel": "30 June 2024",
+    "format": "PDF",
+    "url": "https://www.jmilne.org/math/Documents/Deligne1989.pdf",
+    "evidenceUrl": "https://www.jmilne.org/math/Documents/index.html",
+    "checked": "2026-12-18",
+    "scope": "Partial translation only: §§5–6, algebraic geometry in a tannakian category and the fundamental group of a tannakian category; 11 PDF pages.",
+    "note": "The opening explicitly limits this translation to two sections of the much longer memoir. This does not supply an English translation of the complete paper. No permission for full HTML republication has been established."
   }
 };
 
