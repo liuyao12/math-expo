@@ -7,7 +7,7 @@ rmSync(dist, { recursive: true, force: true });
 mkdirSync(dist, { recursive: true });
 cpSync(path.join(root, 'public'), dist, { recursive: true });
 cpSync(path.join(root, 'scripts/ExportProofs.lean'), path.join(dist, 'ExportProofs.lean'));
-for (const name of ['Comparison', 'Primes', 'Euler', 'Furstenberg']) {
+for (const name of ['Primes', 'Euler', 'Furstenberg']) {
   cpSync(path.join(root, 'lean', name + '.lean'), path.join(dist, name + '.lean'));
 }
 // A single version applies to the browser modules and stylesheet.

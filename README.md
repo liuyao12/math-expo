@@ -37,7 +37,7 @@ A companion edition of the Stacks Project: longer continuous readings, original 
 
 ## Proofs
 
-Compare two Lean proofs of a proposition in one graph with shared declarations shown once. Graph detail changes with zoom. Importance counts references across the loaded Lean environment. Choose from four proofs of the infinitude of primes or two proofs of commutativity. [Exporting a comparison](projects/proofs/README.md).
+Compare two Lean proofs of a proposition in one graph with shared declarations shown once. Graph detail changes with zoom. Importance counts references across the loaded Lean environment. Compare any two of four proofs of the infinitude of primes. [Exporting a comparison](projects/proofs/README.md).
 
 ## Build and validate
 

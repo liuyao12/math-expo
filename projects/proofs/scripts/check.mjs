@@ -6,33 +6,6 @@ import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { validateExport, prepare, project, layout, closure, overview, combined, connector } from '../public/graph.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
-const data = JSON.parse(readFileSync(path.join(root, 'public/comparison.json'), 'utf8'));
-const model = prepare(validateExport(data));
-const source = readFileSync(path.join(root, 'lean/Comparison.lean'), 'utf8');
-assert.equal(data.sourceSha256, createHash('sha256').update(source).digest('hex'));
-assert.equal(model.nodes.get(model.roots[0]).statement, model.nodes.get(model.roots[1]).statement);
-assert(model.corpus.declarations > model.all.size);
-assert(model.nodes.get(model.roots[0]).valueUses.includes('Nat.add_comm'));
-assert(model.nodes.get(model.roots[1]).valueUses.includes('Nat.recAux'));
-assert(model.nodes.get('HAdd').kind === 'structure');
-assert(model.nodes.get('HAdd').members.some(([name]) => name === 'HAdd.hAdd'));
-assert(model.nodes.get('Nat').members.some(([name]) => name === 'Nat.succ'));
-assert(!model.nodes.has('sorryAx'));
-const selected = new Set([...model.roots, ...model.ranking.slice(0, 12)]);
-let projectedPaths = 0;
-for (const side of [0, 1]) {
-  const graph = project(model, side, selected);
-  for (const edge of graph.edges) {
-    assert(graph.visible.has(edge.from) && graph.visible.has(edge.to));
-    assert.deepEqual([edge.path[0], edge.path.at(-1)], [edge.from, edge.to]);
-    for (let i = 1; i < edge.path.length; i++) assert(model.nodes.get(edge.path[i - 1]).uses.includes(edge.path[i]));
-    if (edge.path.length > 2) projectedPaths++;
-  }
-  const full = project(model, side, model.all);
-  assert(full.edges.every(edge => edge.path.length === 2));
-  assert.equal(full.edges.length, [...model.sides[side]].reduce((n, id) => n + model.nodes.get(id).uses.length, 0));
-}
-assert(projectedPaths > 0);
 function checkCombined(pair, visible) {
   const edges = combined(pair, visible);
   assert.equal(new Set(edges.map(e => JSON.stringify([e.from, e.to]))).size, edges.length);
@@ -57,17 +30,12 @@ function checkCombined(pair, visible) {
     assert.deepEqual(reached, new Set([...visible].filter(id => pair.sides[i].has(id))));
   }
 }
-checkCombined(model, selected);
-const projections = [0, 1].map(side => project(model, side, selected));
-const drawing = layout(selected, projections.flatMap(g => g.edges), model.roots);
-for (const p of drawing.positions.values()) assert(Number.isFinite(p.x) && Number.isFinite(p.y));
 const cyclic = layout(new Set(['a', 'b']), [{from:'a', to:'b'}, {from:'b', to:'a'}], ['a', 'b']);
 assert.equal(cyclic.positions.get('a').y, cyclic.positions.get('b').y);
-for (const bad of [{ ...data, sameProposition: false }, { ...data, roots: [data.roots[0], data.roots[0]] }, { ...data, nodes: data.nodes.slice(2) }]) assert.throws(() => validateExport(bad));
 const html = readFileSync(path.join(root, 'dist/index.html'), 'utf8');
-for (const asset of ['comparison.json', 'ExportProofs.lean', 'Comparison.lean', 'app.js', 'graph.js', 'style.css']) readFileSync(path.join(root, 'dist', asset));
+for (const asset of ['primes.json.gz', 'ExportProofs.lean', 'Primes.lean', 'app.js', 'graph.js', 'style.css']) readFileSync(path.join(root, 'dist', asset));
 assert(html.includes('Load Lean export'));
-assert(html.includes('data-example="addition"') && html.includes('data-example="primes"'));
+assert(html.includes('<h1>Infinitude of primes</h1>'));
 assert.equal(html.match(/class="graph"/g).length, 1);
 assert(!html.includes('http://'));
 console.log('Validated proof closures, shared declarations, real hidden paths, cycles, import rejection, and published assets.');
@@ -78,6 +46,31 @@ assert.equal(primes.sourceSha256, createHash('sha256').update(proofFiles.join('\
 const roots = primes.roots;
 assert.deepEqual(roots, ['PrimeProofs.euclid', 'PrimeProofs.euler', 'PrimeProofs.furstenberg', 'PrimeProofs.dirichlet']);
 const { nodes } = validateExport({ ...primes, roots: roots.slice(0, 2) }, 250000);
+const model = prepare({ nodes, roots: [roots[0], roots[2]] });
+assert(primes.corpus.declarations > model.all.size);
+assert(nodes.get('TopologicalSpace').kind === 'structure');
+assert(nodes.get('TopologicalSpace').members.length > 0);
+assert(nodes.get('Nat').members.some(([name]) => name === 'Nat.succ'));
+assert(!nodes.has('sorryAx'));
+const data = { ...primes, roots: model.roots, nodes: [...model.all].map(id => nodes.get(id)) };
+validateExport(data);
+for (const bad of [{ ...data, sameProposition: false }, { ...data, roots: [roots[0], roots[0]] }, { ...data, nodes: data.nodes.slice(2) }]) assert.throws(() => validateExport(bad));
+const selected = new Set([...model.roots, ...model.ranking.slice(0, 12)]);
+let projectedPaths = 0;
+for (const side of [0, 1]) {
+  const graph = project(model, side, selected);
+  for (const edge of graph.edges) {
+    assert(graph.visible.has(edge.from) && graph.visible.has(edge.to));
+    assert.deepEqual([edge.path[0], edge.path.at(-1)], [edge.from, edge.to]);
+    for (let i = 1; i < edge.path.length; i++) assert(model.nodes.get(edge.path[i - 1]).uses.includes(edge.path[i]));
+    if (edge.path.length > 2) projectedPaths++;
+  }
+  const full = project(model, side, model.all);
+  assert(full.edges.every(edge => edge.path.length === 2));
+  assert.equal(full.edges.length, [...model.sides[side]].reduce((n, id) => n + model.nodes.get(id).uses.length, 0));
+}
+assert(projectedPaths > 0);
+checkCombined(model, selected);
 const traces = roots.map(id => closure(nodes, id));
 assert.equal(new Set(roots.map(id => nodes.get(id).statement)).size, 1);
 assert.deepEqual(traces.map(s => s.size), [4150, 18673, 6138, 66809]);

@@ -256,7 +256,7 @@ $('#search').addEventListener('keydown', event => {
   if (event.key === 'ArrowDown') { event.preventDefault(); $('#search-results button')?.focus(); }
 });
 
-function show(data, demo = false, pair = null) {
+function show(data, pair = null) {
   model = prepare(pair ? data : validateExport(data));
   primePair = pair;
   $('#reuse').hidden = !pair?.includes(3);
@@ -264,15 +264,13 @@ function show(data, demo = false, pair = null) {
   $('#routes').hidden = $('#prime-sources').hidden = !pair;
   $('#search').value = '';
   $('#search-results').hidden = true;
-  document.querySelectorAll('.examples a').forEach(a => {
-    if (a.dataset.example === (pair ? 'primes' : demo ? 'addition' : '')) a.setAttribute('aria-current', 'page');
-    else a.removeAttribute('aria-current');
-  });
+  $('#prime-title').hidden = !pair;
+  document.title = pair ? 'Infinitude of primes · Proofs — Math Expo' : 'Proofs — Math Expo';
   pinned = new Set(); detail = 0; selection = null; pathSelection = null; view = null;
   $('#path-inspector').hidden = true;
-  $('#uploaded').hidden = Boolean(pair || demo);
+  $('#uploaded').hidden = Boolean(pair);
   $('#proposition').textContent = model.nodes.get(model.roots[0]).statement;
-  proofNames = pair ? pair.map(i => routes[i][0]) : demo ? ['Library', 'Induction'] : ['First proof', 'Second proof'];
+  proofNames = pair ? pair.map(i => routes[i][0]) : ['First proof', 'Second proof'];
   if (pair) pair.forEach((index, side) => showIdea(side, index));
   const exclusive = model.sides.map(side => format(side.size - model.shared.size));
   $('.left-key').textContent = proofNames[0] + ' only · ' + exclusive[0];
@@ -316,7 +314,7 @@ async function loadPrimes() {
   primeData = { ...validateExport({ ...data, roots: data.roots.slice(0, 2) }, 250000), roots: data.roots };
   const choose = pair => {
     selectors.forEach((select, i) => { select.value = pair[i]; });
-    show({ ...primeData, roots: pair.map(i => primeData.roots[i]) }, false, pair);
+    show({ ...primeData, roots: pair.map(i => primeData.roots[i]) }, pair);
   };
   selectors.forEach((select, i) => {
     routes.forEach(([label, method], index) => {
@@ -332,14 +330,9 @@ async function loadPrimes() {
   });
   choose([0, 2]);
 }
-const primes = new URLSearchParams(location.search).get('example') !== 'addition';
-for (const formula of document.querySelectorAll('[data-tex]')) {
-  globalThis.katex.render(formula.dataset.tex, formula);
-}
-const current = primes ? 'primes' : 'addition';
-$('[data-example="' + current + '"]').setAttribute('aria-current', 'page');
-$('#status').textContent = primes ? 'Loading four proofs of the infinitude of primes…' : 'Loading two proofs of commutativity…';
-(primes ? loadPrimes() : fetch('comparison.json').then(response => { if (!response.ok) throw Error('The comparison could not load.'); return response.json(); }).then(data => { if (!loadRevision) show(data, true); })).catch(error => {
+const formula = $('.formula');
+globalThis.katex.render(formula.dataset.tex, formula);
+loadPrimes().catch(error => {
   if (loadRevision) return;
   $('#status').textContent = error.message; $('#status').classList.add('error');
 });

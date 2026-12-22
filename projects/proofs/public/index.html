@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Compare Lean proofs through their dependencies. Inspect declarations and explore shared mathematical foundations.">
-<title>Proofs — Math Expo</title>
+<title>Infinitude of primes · Proofs — Math Expo</title>
 <link rel="stylesheet" href="../papers/vendor/katex/katex.min.css">
 <script defer src="../papers/vendor/katex/katex.min.js">
 </script>
@@ -22,21 +22,15 @@
 </nav>
 </header>
 <main>
-<h1>Compare proofs</h1>
-<nav class="examples" aria-label="Choose a proposition">
-<a href="?example=primes" data-example="primes">
-<span>Infinitude of primes</span><small>4 proofs</small>
+<section id="prime-title">
+<h1>Infinitude of primes</h1>
 <span class="formula" data-tex="\#\{p\in\mathbb N\mid p\text{ is prime}\}=\infty"></span>
-</a>
-<a href="?example=addition" data-example="addition">
-<span>Commutativity of addition</span><small>2 proofs</small>
-<span class="formula" data-tex="\forall m,n\in\mathbb N,\quad m+n=n+m"></span>
-</a>
-</nav>
-<div id="status" role="status" aria-live="polite">Loading the Lean comparison…</div>
+</section>
+<div id="status" role="status" aria-live="polite">Loading four proofs…</div>
 <section id="comparison" hidden aria-label="Proof comparison">
 <div id="uploaded" hidden>
-<h2>Two proofs of the same proposition</h2>
+<h1>Two proofs of the same proposition</h1>
+<a href="./">Back to the infinitude of primes</a>
 <pre id="proposition"></pre>
 </div>
 <div id="routes" hidden>
@@ -123,13 +117,13 @@
 <p id="corpus">
 </p>
 <p>Solid arrows connect prerequisites to the declarations that use them. Dashed paths retain intermediate declarations for inspection.</p>
-<a id="download" href="comparison.json" download>Download this comparison</a>
+<a id="download" href="primes.json.gz" download>Download all four traces</a>
 <p id="prime-sources" hidden>Lean sources · <a href="Primes.lean">Four conclusions</a> · <a href="Euler.lean">Euler product argument</a> · <a href="Furstenberg.lean">Furstenberg topology</a> adapted from <a href="https://github.com/Kazuki-Okamura/Lean4_Furstenberg-proof-of-the-infinitude-of-primes/blob/fc25e20205e42c94dd5772f3d0c150cc2778ee95/Furstenberg_topology.lean">Kazuki Okamura</a> · <a href="https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Prime/Infinite.lean">Euclid</a> · <a href="https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/PrimesInAP.lean">Dirichlet</a>. The overview traces a shortest path from each proof to each displayed prerequisite it uses. The inspector lists every direct dependency. The compressed download contains all four graphs with statements and dependencies. Elaborated terms are omitted for size.</p>
 <p>Lean and Mathlib declaration data, <a href="LEAN-LICENSE">Apache License 2.0</a>.</p>
 </footer>
 </section>
 <noscript>
-<p>Enable JavaScript to explore the comparison. The <a href="comparison.json">Lean dependency export</a> and <a href="Comparison.lean">two proof sources</a> are available to download.</p>
+<p>Enable JavaScript to explore the comparison. Download <a href="primes.json.gz">all four traces</a> or read <a href="Primes.lean">the four Lean proofs</a>.</p>
 </noscript>
 </main>
 <dialog id="help" aria-labelledby="help-title">
@@ -144,8 +138,8 @@
 <p>Compile both theorem declarations in your Lean project, then run the exporter inside that project’s Lake environment.</p>
 <pre>lake env lean --run ExportProofs.lean MyModule proofA proofB &gt; comparison.json</pre>
 <p>
-<a href="ExportProofs.lean" download>Download the Lean exporter</a>. This version targets Lean 4.35.0. Load its JSON export with the button above. The browser reads the file locally. Lean compilation runs in your project.</p>
-<p>The addition example uses Lean’s core library. The primes example traces all four routes in one Mathlib environment. Its overview prioritizes selected mathematical steps. Import Mathlib modules when exporting a broader comparison to measure connections across that environment.</p>
+<a href="ExportProofs.lean" download>Download the Lean exporter</a>. The prime proofs use Lean 4.33.1. Load its JSON export with the button above. The browser reads the file locally. Lean compilation runs in your project.</p>
+<p>The infinitude of primes comparison traces all four routes in one Mathlib environment. Its overview prioritizes selected mathematical steps. Import Mathlib modules when exporting a broader comparison to measure connections across that environment.</p>
 </dialog>
 <script type="module" src="app.js">
 </script>

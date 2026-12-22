@@ -108,7 +108,7 @@ jobs:
           import {createHash} from 'node:crypto';
           const base = new URL(process.env.PAGES_URL);
           const catalogue = JSON.parse(readFileSync('dist/papers/catalog.json', 'utf8'));
-          const paths = ['', 'papers/', 'textbooks/', 'stacks/', 'proofs/', 'proofs/comparison.json', 'proofs/app.js', 'papers/catalog.json', 'papers/mark.svg',
+          const paths = ['', 'papers/', 'textbooks/', 'stacks/', 'proofs/', 'proofs/primes.json.gz', 'proofs/app.js', 'papers/catalog.json', 'papers/mark.svg',
             ...catalogue.works.map(work => 'papers/' + work.id + '/')];
           const digest = bytes => createHash('sha256').update(bytes).digest('hex');
           const queue = [...new Set(paths)];
