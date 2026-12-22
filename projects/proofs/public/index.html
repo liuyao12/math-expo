@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare Lean proofs through their dependencies. Inspect declarations and explore shared mathematical foundations.">
+<title>Proofs — Math Expo</title>
+<link rel="stylesheet" href="../papers/vendor/katex/katex.min.css">
+<script defer src="../papers/vendor/katex/katex.min.js">
+</script>
+<link rel="icon" href="../papers/mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+<a href="../">Math Expo</a>
+<span class="project-name">Proofs</span>
+<nav aria-label="Project">
+<button id="open-help" type="button">How it works</button>
+<label class="file-button">Load Lean export<input type="file" id="import" accept=".json,application/json">
+</label>
+</nav>
+</header>
+<main>
+<section class="introduction">
+<p class="eyebrow">Two proofs, one proposition</p>
+<h1>Where do the proofs meet?</h1>
+<p>Follow each argument back to its definitions and shared foundations.</p>
+</section>
+<div id="status" role="status" aria-live="polite">Loading the Lean comparison…</div>
+<section id="comparison" hidden aria-label="Proof comparison">
+<div class="theorem">
+<div>
+<h2 id="comparison-title">Commutativity of addition</h2>
+<p id="proposition" class="formula" data-tex="\forall m,n\in\mathbb N,\quad m+n=n+m">
+</p>
+</div>
+<span id="verified" class="verified">Matching propositions · Lean export</span>
+</div>
+<div class="toolbar">
+<label for="detail">Detail</label>
+<input id="detail" type="range" min="0" max="2" value="0" step="1">
+<output id="detail-label" for="detail">Overview</output>
+<button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+<button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+<button id="fit" type="button">Fit both</button>
+<span class="tool-separator">
+</span>
+<label class="search-label" for="search">Find a declaration</label>
+<input id="search" type="search" placeholder="Name or statement" autocomplete="off" aria-controls="search-results">
+<div id="search-results" class="search-results" hidden>
+</div>
+</div>
+<div class="legend" aria-label="Graph legend">
+<span class="shared-key">Shared</span>
+<span class="left-key">First proof only</span>
+<span class="right-key">Second proof only</span>
+<span class="path-key">Path through hidden declarations</span>
+<span class="type-key">Type dependency</span>
+<span class="gesture">Scroll to zoom · drag to pan</span>
+</div>
+<div class="workspace">
+<div class="graphs">
+<section class="proof-panel" aria-labelledby="proof-a">
+<header>
+<div>
+<p class="eyebrow">First proof</p>
+<h3 id="proof-a">
+</h3>
+<p class="root-name" id="root-a">
+</p>
+</div>
+<span class="count" id="count-a">
+</span>
+</header>
+<div class="graph" id="graph-a" aria-label="First proof dependency graph">
+</div>
+</section>
+<section class="proof-panel" aria-labelledby="proof-b">
+<header>
+<div>
+<p class="eyebrow">Second proof</p>
+<h3 id="proof-b">
+</h3>
+<p class="root-name" id="root-b">
+</p>
+</div>
+<span class="count" id="count-b">
+</span>
+</header>
+<div class="graph" id="graph-b" aria-label="Second proof dependency graph">
+</div>
+</section>
+</div>
+<aside id="inspector" aria-labelledby="inspector-title">
+<p class="eyebrow" id="node-kind">Declaration</p>
+<h3 id="inspector-title">
+</h3>
+<p id="membership">
+</p>
+<p class="module" id="module">
+</p>
+<h4>Statement</h4>
+<pre id="statement" tabindex="0">
+</pre>
+<section id="structure-members" hidden>
+<h4>Fields or constructors</h4>
+<pre id="members" tabindex="0">
+</pre>
+</section>
+<details id="proof-expression">
+<summary>Elaborated proof or definition</summary>
+<pre id="expression" tabindex="0">
+</pre>
+</details>
+<details id="authored-source" hidden>
+<summary>Proof source</summary>
+<pre id="source" tabindex="0">
+</pre>
+</details>
+<p id="importance" class="importance">
+</p>
+<h4>Direct dependencies</h4>
+<div id="dependencies" class="dependency-list">
+</div>
+<section id="path-inspector" hidden>
+<h4>Hidden path</h4>
+<p>This displayed edge follows these declarations.</p>
+<ol id="path-nodes">
+</ol>
+<button type="button" id="expand-path">Show this path in both graphs</button>
+</section>
+</aside>
+</div>
+<footer class="comparison-footer">
+<p id="summary">
+</p>
+<p id="corpus">
+</p>
+<p>Solid arrows connect prerequisites to the declarations that use them. Dashed paths retain intermediate declarations for inspection.</p>
+<a id="download" href="comparison.json" download>Download this comparison</a>
+<p>Declaration data from the Lean core library, <a href="LEAN-LICENSE">Apache License 2.0</a>.</p>
+</footer>
+</section>
+<noscript>
+<p>Enable JavaScript to explore the comparison. The <a href="comparison.json">Lean dependency export</a> and <a href="Comparison.lean">two proof sources</a> are available to download.</p>
+</noscript>
+</main>
+<dialog id="help" aria-labelledby="help-title">
+<header>
+<h2 id="help-title">Comparing Lean proofs</h2>
+<button id="close-help" type="button">Close</button>
+</header>
+<p>The exporter reads two compiled theorem declarations and checks that their propositions are definitionally equal. Edges come from constants occurring in their elaborated proofs and types, followed recursively through definitions, structures, constructors and axioms.</p>
+<p>Zooming out reduces the graph to prominent declarations. Importance uses the number of declarations referring to a node across the entire loaded Lean environment. The proof roots and their immediate prerequisites receive priority for orientation. The corpus and its size appear below the graphs.</p>
+<p>A dashed edge is a path through hidden declarations. Select it to inspect or reveal the path. Selecting a node highlights the same declaration in both graphs.</p>
+<h3>Compare your proofs</h3>
+<p>Compile both theorem declarations in your Lean project, then run the exporter inside that project’s Lake environment.</p>
+<pre>lake env lean --run ExportProofs.lean MyModule proofA proofB &gt; comparison.json</pre>
+<p>
+<a href="ExportProofs.lean" download>Download the Lean exporter</a>. This version targets Lean 4.35.0. Load its JSON export with the button above. The browser reads the file locally. Lean compilation runs in your project.</p>
+<p>The included example uses Lean’s core library. Import Mathlib modules when exporting a broader comparison to measure connections across that environment.</p>
+</dialog>
+<script type="module" src="app.js">
+</script>
+</body>
+</html>

@@ -31,7 +31,7 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - uses: actions/configure-pages@v5
-      - name: Build all three mathematics projects
+      - name: Build all four mathematics projects
         run: npm run build
       - name: Validate mathematics and local resources
         run: npm run check
@@ -108,7 +108,7 @@ jobs:
           import {createHash} from 'node:crypto';
           const base = new URL(process.env.PAGES_URL);
           const catalogue = JSON.parse(readFileSync('dist/papers/catalog.json', 'utf8'));
-          const paths = ['', 'papers/', 'textbooks/', 'stacks/', 'papers/catalog.json', 'papers/mark.svg',
+          const paths = ['', 'papers/', 'textbooks/', 'stacks/', 'proofs/', 'proofs/comparison.json', 'proofs/app.js', 'papers/catalog.json', 'papers/mark.svg',
             ...catalogue.works.map(work => 'papers/' + work.id + '/')];
           const digest = bytes => createHash('sha256').update(bytes).digest('hex');
           const queue = [...new Set(paths)];

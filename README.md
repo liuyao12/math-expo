@@ -1,14 +1,15 @@
 # Math Expo
 
-Three independent mathematics projects in one repository.
+Four independent mathematics projects in one repository.
 
 | Project | Source | Website |
 | --- | --- | --- |
 | Papers | `projects/papers/` | [Read the papers](https://liuyao12.github.io/math-expo/papers/) |
 | Reimagined textbooks | `projects/textbooks/` | [Read the textbook](https://liuyao12.github.io/math-expo/textbooks/) |
 | Stacks Reader | `projects/stacks/` | [Read with an example](https://liuyao12.github.io/math-expo/stacks/) |
+| Proofs | `projects/proofs/` | [Compare Lean proofs](https://liuyao12.github.io/math-expo/proofs/) |
 
-The [Math Expo homepage](https://liuyao12.github.io/math-expo/) links to all three projects. They share a repository and deployment but retain their own source, design, build scripts, and checks.
+The [Math Expo homepage](https://liuyao12.github.io/math-expo/) links to all four projects. They share a repository and deployment but retain their own source, design, build scripts, and checks.
 
 Desktop readers share the [margin layout](shared/anchored-margins.js). Each item declares a text anchor and its containing section. It starts at the anchor and scrolls with the reader until the next margin item in that section or the end of the section. Projects supply the content and keep their own narrow-screen layouts.
 
@@ -34,6 +35,10 @@ New expositions of established mathematics. The current working text, *Linear Al
 
 A companion edition of the Stacks Project: longer continuous readings, original statements and expandable proofs, and one running example alongside the mathematics. The definition path collects the original sections used to define schemes and construct the structure sheaf. The wider reference collection includes supporting proofs and examples. A companion reading follows gluing with the Riemann sphere. [Source and editorial notes](projects/stacks/README.md).
 
+## Proofs
+
+Compare two Lean proofs of a proposition with synchronized dependency graphs and inspectable declarations. Graph detail changes with zoom. Importance counts references across the loaded Lean environment. The demo includes two checked proofs of commutativity. [Exporting a comparison](projects/proofs/README.md).
+
 ## Build and validate
 
 Requires Node.js 24. No dependency installation is needed; the math renderer and fonts are vendored.
@@ -44,7 +49,7 @@ npm run check
 python3 -m http.server 8000 --directory dist
 ```
 
-The root build assembles all three projects into `dist/papers/`, `dist/textbooks/`, and `dist/stacks/`, with a shared homepage in `dist/index.html`. All links and asset paths support GitHub Pages’ `/math-expo/` prefix.
+The root build assembles all four projects into `dist/papers/`, `dist/textbooks/`, `dist/stacks/`, and `dist/proofs/`, with a shared homepage in `dist/index.html`. All links and asset paths support GitHub Pages’ `/math-expo/` prefix.
 
 Each project can also be built independently:
 
@@ -52,6 +57,7 @@ Each project can also be built independently:
 npm run build:papers
 npm run build:textbooks
 npm run build:stacks
+npm run build:proofs
 ```
 
-The workflow in `.github/workflows/pages.yml` builds, checks, and publishes all three projects to GitHub Pages on pushes to `main`. Mathematical notation uses LaTeX, typeset with KaTeX. Third-party licenses are retained with the vendored assets.
+The workflow in `.github/workflows/pages.yml` builds, checks, and publishes all four projects to GitHub Pages on pushes to `main`. Mathematical notation uses LaTeX, typeset with KaTeX. Third-party licenses are retained with the vendored assets.
