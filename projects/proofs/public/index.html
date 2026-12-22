@@ -25,7 +25,7 @@
 <section class="introduction">
 <p class="eyebrow">Two proofs, one proposition</p>
 <h1>Where do the proofs meet?</h1>
-<p>Follow each argument back to its definitions and shared foundations.</p>
+<nav class="examples" aria-label="Examples"><a href="./">Commutativity of addition</a><a href="?example=primes">Infinitude of primes</a></nav>
 </section>
 <div id="status" role="status" aria-live="polite">Loading the Lean comparison…</div>
 <section id="comparison" hidden aria-label="Proof comparison">
@@ -37,6 +37,12 @@
 </div>
 <span id="verified" class="verified">Matching propositions · Lean export</span>
 </div>
+<div id="routes" hidden>
+<label>First proof <select id="route-a"></select></label>
+<label>Second proof <select id="route-b"></select></label>
+<span id="overlap"></span>
+</div>
+<p id="reuse" hidden>Mathlib’s Dirichlet proof uses Euclid’s theorem through a lemma on prime factors. <button type="button" id="trace-euclid">Trace this dependency</button></p>
 <div class="toolbar">
 <label for="detail">Detail</label>
 <input id="detail" type="range" min="0" max="2" value="0" step="1">
@@ -139,7 +145,8 @@
 </p>
 <p>Solid arrows connect prerequisites to the declarations that use them. Dashed paths retain intermediate declarations for inspection.</p>
 <a id="download" href="comparison.json" download>Download this comparison</a>
-<p>Declaration data from the Lean core library, <a href="LEAN-LICENSE">Apache License 2.0</a>.</p>
+<p id="prime-sources" hidden>Lean sources · <a href="Primes.lean">Four conclusions</a> · <a href="Euler.lean">Euler product argument</a> · <a href="Furstenberg.lean">Furstenberg topology</a> adapted from <a href="https://github.com/Kazuki-Okamura/Lean4_Furstenberg-proof-of-the-infinitude-of-primes/blob/fc25e20205e42c94dd5772f3d0c150cc2778ee95/Furstenberg_topology.lean">Kazuki Okamura</a> · <a href="https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Prime/Infinite.lean">Euclid</a> · <a href="https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/PrimesInAP.lean">Dirichlet</a>. The graph shows one shortest path to each displayed declaration. The inspector lists every direct dependency. The compressed download contains all four graphs with statements and dependencies. Elaborated terms are omitted for size.</p>
+<p>Lean and Mathlib declaration data, <a href="LEAN-LICENSE">Apache License 2.0</a>.</p>
 </footer>
 </section>
 <noscript>
@@ -159,7 +166,7 @@
 <pre>lake env lean --run ExportProofs.lean MyModule proofA proofB &gt; comparison.json</pre>
 <p>
 <a href="ExportProofs.lean" download>Download the Lean exporter</a>. This version targets Lean 4.35.0. Load its JSON export with the button above. The browser reads the file locally. Lean compilation runs in your project.</p>
-<p>The included example uses Lean’s core library. Import Mathlib modules when exporting a broader comparison to measure connections across that environment.</p>
+<p>The addition example uses Lean’s core library. The primes example traces all four routes in one Mathlib environment. Its overview prioritizes selected mathematical steps. Import Mathlib modules when exporting a broader comparison to measure connections across that environment.</p>
 </dialog>
 <script type="module" src="app.js">
 </script>

@@ -1,9 +1,9 @@
 // Edges point from a declaration to the constants occurring in its type or value.
-export function validateExport(data) {
+export function validateExport(data, limit = 20000) {
   if (data?.schema !== 1 || data.sameProposition !== true || !Array.isArray(data.roots) || data.roots.length !== 2 || data.roots[0] === data.roots[1]) {
     throw Error('Choose an export of two different theorems with matching propositions.');
   }
-  if (!Array.isArray(data.nodes) || !data.nodes.length || data.nodes.length > 20000) throw Error('An export must contain between 1 and 20,000 declarations.');
+  if (!Array.isArray(data.nodes) || !data.nodes.length || data.nodes.length > limit) throw Error('An export must contain between 1 and 20,000 declarations.');
   if (!data.corpus || !Number.isSafeInteger(data.corpus.declarations) || data.corpus.declarations < data.nodes.length || !Number.isSafeInteger(data.corpus.edges) || data.corpus.edges < 0 || typeof data.corpus.label !== 'string' || typeof data.leanVersion !== 'string') throw Error('The export is missing its Lean environment metadata.');
   const kinds = new Set(['theorem', 'definition', 'structure', 'inductive', 'constructor', 'recursor', 'axiom', 'opaque', 'quotient']);
   const nodes = new Map();
@@ -33,9 +33,9 @@ export function prepare(data) {
   const shared = new Set([...sides[0]].filter(id => sides[1].has(id)));
   const rootDeps = new Set(data.roots.flatMap(id => data.nodes.get(id).uses));
   const rootProofs = new Set(data.roots.flatMap(id => data.nodes.get(id).valueUses).filter(id => ['theorem', 'recursor'].includes(data.nodes.get(id).kind)));
+  const scores = new Map([...all].map(id => [id, Math.log1p(data.nodes.get(id).references) + (rootDeps.has(id) ? 4 : 0) + (rootProofs.has(id) ? 12 : 0)]));
   const ranking = [...all].sort((a, b) => {
-    const priority = id => Math.log1p(data.nodes.get(id).references) + (rootDeps.has(id) ? 4 : 0) + (rootProofs.has(id) ? 12 : 0);
-    return priority(b) - priority(a) || a.localeCompare(b);
+    return scores.get(b) - scores.get(a) || a.localeCompare(b);
   });
   return { ...data, sides, all, shared, ranking };
 }
@@ -68,7 +68,7 @@ export function project(model, side, selected) {
   return { visible, edges };
 }
 
-export function layout(ids, edges, roots, widths = new Map()) {
+export function layout(ids, edges, roots, widths = new Map(), sides = null) {
   // Collapse mutual dependencies before assigning levels.
   let next = 0;
   const indexes = new Map(), low = new Map(), stack = [], active = new Set(), groups = [], groupOf = new Map();
@@ -101,17 +101,55 @@ export function layout(ids, edges, roots, widths = new Map()) {
     if (!rows.has(level)) rows.set(level, []);
     rows.get(level).push(id);
   }
-  const rowWidth = row => row.reduce((sum, id) => sum + (widths.get(id) || 164) + 26, -26);
-  const width = Math.max(320, ...[...rows.values()].map(row => rowWidth(row) + 40));
-  const positions = new Map();
+  // Distinct proofs can use the same horizontal slot for their exclusive nodes.
+  // A shared node always occupies the same coordinates in both panes.
+  const slots = new Map();
   for (const [level, row] of rows) {
     row.sort((a, b) => Number(roots.includes(a)) - Number(roots.includes(b)) || a.localeCompare(b));
+    const shared = sides ? row.filter(id => sides.every(side => side.has(id))) : row;
+    const columns = shared.map(id => [id]);
+    if (sides) {
+      const [left, right] = sides.map(side => row.filter(id => side.has(id) && !shared.includes(id)));
+      for (let i = 0; i < Math.max(left.length, right.length); i++) columns.push([left[i], right[i]].filter(Boolean));
+    }
+    slots.set(level, columns.map(ids => ({ ids, width: Math.max(...ids.map(id => widths.get(id) || 164)) })));
+  }
+  const rowWidth = row => row.reduce((sum, slot) => sum + slot.width + 26, -26);
+  const width = Math.max(320, ...[...slots.values()].map(row => rowWidth(row) + 40));
+  const positions = new Map();
+  for (const [level, row] of slots) {
     let cursor = (width - rowWidth(row)) / 2;
-    for (const id of row) {
-      const nodeWidth = widths.get(id) || 164;
-      positions.set(id, { x: cursor + nodeWidth / 2, y: 60 + level * 98 });
-      cursor += nodeWidth + 26;
+    for (const slot of row) {
+      for (const id of slot.ids) positions.set(id, { x: cursor + slot.width / 2, y: 60 + level * 98 });
+      cursor += slot.width + 26;
     }
   }
   return { positions, width, height: Math.max(...rows.keys()) * 98 + 120 };
+}
+
+// One shortest path per visible prerequisite keeps large Mathlib graphs readable.
+// Traverse the full closure once, even when hundreds of nodes are visible.
+export function overview(model, side, selected) {
+  const root = model.roots[side];
+  const parents = new Map([[root, null]]);
+  const visible = new Set([root]), edges = [];
+  for (const id of parents.keys()) {
+    const node = model.nodes.get(id);
+    for (const dep of node.uses) {
+      if (parents.has(dep)) continue;
+      parents.set(dep, id);
+      if (!selected.has(dep)) continue;
+      visible.add(dep);
+      const path = [dep];
+      let from = id;
+      while (!visible.has(from)) {
+        path.push(from);
+        from = parents.get(from);
+      }
+      path.push(from);
+      edges.push({ from, to: dep, path: path.reverse(),
+        type: path.length > 2 ? 'path' : node.valueUses.includes(dep) ? 'value' : 'type' });
+    }
+  }
+  return { visible, edges };
 }

@@ -639,3 +639,46 @@ dialog pre {
     width:75px
   }
 }
+
+.examples,#routes {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px 24px;
+  font:14px/1.6 var(--sans)
+}
+.examples a[aria-current] {
+  color:var(--ink);
+  text-decoration:none;
+  font-weight:600
+}
+#routes {
+  padding:0 0 18px;
+  font-size:12px;
+  color:var(--muted)
+}
+#routes select {
+  margin-left:6px;
+  padding:7px;
+  max-width:100%;
+  border:1px solid var(--line);
+  border-radius:4px;
+  font:14px var(--sans);
+  color:var(--green);
+  background:#fcfbf7
+}
+#overlap {margin-left:auto}
+.proof-panel header>div {min-width:0}
+@media(max-width:600px) {
+  #overlap {margin-left:0}
+  #routes label {display:grid;grid-template-columns:92px 1fr;align-items:center}
+}
+
+#reuse {
+  margin:0 0 16px;
+  font-size:16px;
+  line-height:1.6
+}
+#reuse button {margin-left:6px}
+#path-nodes {padding-left:22px}
+#path-nodes button {overflow-wrap:anywhere;text-align:left;max-width:100%}
