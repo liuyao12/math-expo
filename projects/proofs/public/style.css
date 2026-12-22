@@ -104,9 +104,6 @@ main {
   margin:auto;
   padding:0 4vw
 }
-.introduction {
-  padding:38px 0 24px
-}
 .eyebrow {
   font:10px/1.5 var(--sans);
   letter-spacing:1.6px;
@@ -116,42 +113,41 @@ main {
 }
 h1 {
   font-weight:400;
-  font-size:clamp(30px,3.5vw,48px);
-  letter-spacing:-1px;
-  margin:0 0 12px
+  font-size:clamp(26px,3vw,36px);
+  margin:22px 0 14px
 }
-.introduction>p:last-child {
-  font-size:18px;
-  color:var(--muted);
-  margin:0;
-  line-height:1.5
+.examples {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-bottom:18px
 }
-.theorem {
-  border-top:1px solid var(--line);
-  padding:20px 0;
-  display:flex;
-  justify-content:space-between;
+.examples a {
+  display:grid;
+  grid-template-columns:1fr auto;
   align-items:center;
-  gap:20px
+  padding:14px 20px;
+  gap:8px;
+  font-size:clamp(17px,1.6vw,23px);
+  color:var(--ink);
+  text-decoration:none;
+  border:1px solid #c2cbbb;
+  border-radius:6px;
+  background:#fcfbf7
 }
-h2 {
-  font-weight:400;
-  font-size:23px;
-  margin:0 0 10px
+.examples small {
+  color:var(--green);
+  font:12px var(--sans)
+}
+.examples a:hover {border-color:var(--green)}
+.examples a[aria-current] {
+  border-color:var(--green);
+  box-shadow:inset 4px 0 var(--green);
+  background:#eaf0e5
 }
 .formula {
-  margin:0;
-  font-size:18px
-}
-.formula code {
-  white-space:pre-wrap;
-  font-size:13px
-}
-.verified {
-  font:11px/1.5 var(--sans);
-  color:var(--green);
-  max-width:180px;
-  text-align:right
+  grid-column:1/-1;
+  font-size:16px
 }
 .toolbar {
   position:relative;
@@ -215,7 +211,7 @@ h2 {
   align-items:center;
   gap:7px
 }
-.legend>span:before {
+.legend>span:where(:not(.gesture)):before {
   content:'';
   width:10px;
   height:10px;
@@ -224,11 +220,11 @@ h2 {
   border-radius:2px
 }
 .legend .left-key:before {
-  background:#f2e3d2;
+  background:#fbe6be;
   border-color:var(--left)
 }
 .legend .right-key:before {
-  background:#dfe5f2;
+  background:#dce6fb;
   border-color:var(--right)
 }
 .legend .path-key:before,.legend .type-key:before {
@@ -249,47 +245,24 @@ h2 {
   gap:24px;
   align-items:start
 }
-.graphs {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:16px;
-  min-width:0
-}
 .proof-panel {
+  position:relative;
   border:1px solid var(--line);
   border-radius:6px;
-  overflow:hidden;
   min-width:0;
   background:#fcfbf7
 }
-.proof-panel>header {
-  min-height:112px;
-  display:flex;
-  gap:10px;
-  align-items:start;
-  justify-content:space-between;
-  padding:18px 16px;
-  border-bottom:1px solid var(--line)
-}
-.proof-panel h3 {
-  font-weight:400;
-  font-size:21px;
-  margin:0 0 6px
-}
-.root-name {
-  font:10px/1.5 monospace;
-  overflow-wrap:anywhere;
-  color:var(--muted);
-  margin:0
-}
 .count {
-  flex:none;
+  position:absolute;
+  left:12px;
+  bottom:8px;
+  pointer-events:none;
+  background:#fcfbf7e6;
   color:var(--muted);
-  font:11px/1.4 var(--sans);
-  padding-top:2px
+  font:11px/1.4 var(--sans)
 }
 .graph {
-  height:clamp(440px,63vh,720px);
+  height:clamp(440px,calc(100vh - 410px),760px);
   position:relative;
   overflow:hidden;
   cursor:grab;
@@ -306,8 +279,8 @@ h2 {
 }
 .edge {
   fill:none;
-  stroke:#8d9b8a;
-  stroke-width:1.2
+  stroke:var(--branch);
+  stroke-width:1.5
 }
 .edge.type {
   stroke-dasharray:2 4
@@ -335,25 +308,23 @@ h2 {
 .node {
   cursor:pointer
 }
+.shared {--branch:#417961;--tint:#dcebdc}
+.left-only {--branch:#ab6a19;--tint:#fbe6be}
+.right-only {--branch:#4b69a6;--tint:#dce6fb}
+marker path {fill:var(--branch)}
 .node rect {
-  fill:var(--shared);
-  stroke:#8ba38d;
-  stroke-width:1.2
+  fill:var(--tint);
+  stroke:var(--branch);
+  stroke-width:1.3
 }
-.node.left-only rect {
-  fill:#f2e3d2;
-  stroke:#b78b60
-}
-.node.right-only rect {
-  fill:#dfe5f2;
-  stroke:#8293b6
-}
-.node.root rect {
-  stroke-width:2
-}
-.node.selected rect {
-  stroke:#254f42;
-  stroke-width:3
+.node.root rect {stroke-width:2.4}
+.node.selected rect {stroke:#222e29;stroke-width:2.8}
+#membership {
+  color:var(--ink);
+  width:fit-content;
+  padding:3px 8px;
+  background:var(--tint);
+  border-left:3px solid var(--branch)
 }
 .node:focus {
   outline:none
@@ -369,21 +340,17 @@ h2 {
 }
 .node .node-kind {
   font-size:9px;
-  fill:var(--muted);
+  fill:var(--branch);
   text-transform:uppercase;
   letter-spacing:.6px
 }
 .node.structure rect,.node.inductive rect {
   rx:11
 }
-.graph-empty {
-  padding:20px;
-  color:var(--muted)
-}
 #inspector {
   padding:20px 0 20px 22px;
   border-left:1px solid var(--line);
-  max-height:calc(63vh + 112px);
+  max-height:clamp(440px,calc(100vh - 410px),760px);
   overflow:auto;
   scrollbar-width:thin
 }
@@ -496,13 +463,6 @@ dialog pre {
     grid-template-columns:minmax(0,1fr) 245px;
     gap:16px
   }
-  .proof-panel>header {
-    display:block
-  }
-  .count {
-    display:block;
-    margin-top:7px
-  }
   .legend .gesture {
     display:none
   }
@@ -529,14 +489,10 @@ dialog pre {
   .toolbar input[type=search] {
     width:180px
   }
-  .introduction {
-    padding-top:28px
-  }
-  .verified {
-    font-size:10px
-  }
+  .examples a {padding:12px}
+  .formula {font-size:14px}
 }
-@media(max-width:520px) {
+@media(max-width:650px) {
   .site-header {
     gap:12px;
     padding:12px 20px;
@@ -559,15 +515,8 @@ dialog pre {
   main {
     padding:0 20px
   }
-  .theorem {
-    display:block
-  }
-  .verified {
-    display:block;
-    text-align:left;
-    max-width:none;
-    margin-top:16px
-  }
+  .examples {grid-template-columns:1fr;gap:8px}
+  .examples a {padding:10px 14px;gap:4px}
   .toolbar {
     flex-wrap:wrap
   }
@@ -582,98 +531,51 @@ dialog pre {
     left:0;
     right:0
   }
-  .graphs {
-    gap:8px
-  }
-  .proof-panel>header {
-    padding:12px 9px;
-    min-height:125px
-  }
-  .proof-panel h3 {
-    font-size:17px
-  }
-  .proof-panel .eyebrow {
-    font-size:9px
-  }
-  .root-name {
-    font-size:9px
-  }
-  .graph {
-    height:440px
-  }
-  .legend {
-    gap:7px 12px
-  }
-  .count {
-    font-size:10px
-  }
-  .formula {
-    font-size:17px
-  }
+  .graph {height:390px}
+  .legend {gap:7px 12px}
+  .toolbar {gap:8px}
+  .toolbar #fit {margin-left:auto}
+  .toolbar #detail-label {min-width:55px}
+  .toolbar #detail {width:75px}
 }
 @media(prefers-reduced-motion:no-preference) {
   .node rect {
     transition:fill .15s,stroke .15s
   }
 }
-@media(max-width:600px) {
-  .graphs {
-    grid-template-columns:1fr
-  }
-  .graph {
-    height:390px
-  }
-  .proof-panel>header {
-    min-height:95px
-  }
-  .toolbar {
-    gap:8px
-  }
-  .toolbar #fit {
-    margin-left:auto
-  }
-  .toolbar #detail-label {
-    min-width:55px
-  }
-  .toolbar #detail {
-    width:75px
-  }
-}
-
-.examples,#routes {
-  display:flex;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:12px 24px;
-  font:14px/1.6 var(--sans)
-}
-.examples a[aria-current] {
-  color:var(--ink);
-  text-decoration:none;
-  font-weight:600
-}
 #routes {
-  padding:0 0 18px;
-  font-size:12px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin:0 0 16px
+}
+#routes>div {
+  border-left:3px solid var(--branch);
+  padding:0 14px
+}
+#routes label {
+  font:12px var(--sans);
   color:var(--muted)
 }
 #routes select {
   margin-left:6px;
-  padding:7px;
-  max-width:100%;
+  padding:5px 7px;
   border:1px solid var(--line);
   border-radius:4px;
   font:14px var(--sans);
-  color:var(--green);
+  color:var(--ink);
   background:#fcfbf7
 }
-#overlap {margin-left:auto}
-.proof-panel header>div {min-width:0}
-@media(max-width:600px) {
-  #overlap {margin-left:0}
-  #routes label {display:grid;grid-template-columns:92px 1fr;align-items:center}
+#routes p {
+  font-size:16px;
+  line-height:1.45;
+  margin:6px 0 0
 }
-
+#routes .katex {font-size:1.04em}
+@media(max-width:700px) {
+  #routes {grid-template-columns:1fr}
+  #routes p {font-size:15px}
+}
 #reuse {
   margin:0 0 16px;
   font-size:16px;

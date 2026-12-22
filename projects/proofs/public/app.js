@@ -1,17 +1,32 @@
-import { validateExport, prepare, project, overview, layout } from './graph.js';
+import { validateExport, prepare, combined, overview, layout, connector } from './graph.js';
 
 const $ = selector => document.querySelector(selector);
 const ns = 'http://www.w3.org/2000/svg';
 const kinds = { theorem: 'Theorem', definition: 'Definition', structure: 'Structure', inductive: 'Inductive type', constructor: 'Constructor', recursor: 'Recursor', axiom: 'Axiom', opaque: 'Opaque declaration', quotient: 'Quotient' };
-let model, graphs, placement, selection, visible, widths, pathSelection = null;
+let model, proofNames, placement, selection, visible, widths, pathSelection = null;
 let pinned = new Set(), detail = 0, view = null, downloadURL, loadRevision = 0;
-const surfaces = [$('#graph-a'), $('#graph-b')];
+const surface = $('#graph');
 const routes = [
   ['Euclid', 'Factorial and a prime factor', ['Nat.infinite_setOfPred_prime', 'Nat.exists_infinite_primes', 'Nat.minFac_prime', 'Nat.dvd_factorial']],
   ['Euler', 'Divergence of prime reciprocals', ['Euler.reciprocals_diverge', 'Euler.harmonic_le_product', 'Euler.factor_le', 'Real.not_summable_natCast_inv']],
   ['Furstenberg', 'Topology of arithmetic progressions', ['Furstenberg.infinite_primes_furstenberg', 'Furstenberg.arithprog_compl_isOpen', 'Furstenberg.Furstenberg_open_infinite', 'Furstenberg.is_basis_arithprog']],
   ['Dirichlet', 'Primes in arithmetic progressions', ['Nat.infinite_setOfPred_prime_and_modEq', 'Nat.infinite_setOfPred_prime_and_eq_mod', 'ArithmeticFunction.vonMangoldt.not_summable_residueClass_prime_div', 'ArithmeticFunction.vonMangoldt.LSeries_residueClass_lower_bound']]
 ];
+const ideas = [
+  ['A prime factor of ', String.raw`n!+1`, ' must exceed ', 'n', '. Every prime up to ', 'n', ' already divides ', 'n!', '.'],
+  ['If ', String.raw`\sum_p 1/p`, ' converged, the Euler product would bound every partial sum of the divergent harmonic series ', String.raw`\sum_{n\ge 1}1/n`, '.'],
+  ['Each set of multiples ', String.raw`p\mathbb Z`, ' is closed. With finitely many primes, their union would have open complement ', String.raw`\{-1,1\}`, '. Yet every nonempty open set contains an infinite progression.'],
+  ['Dirichlet characters let us isolate a single residue class. Even among numbers of the form ', '4n+1', ', infinitely many are prime.']
+];
+function showIdea(side, index) {
+  const paragraph = side ? $('#idea-b') : $('#idea-a');
+  paragraph.replaceChildren(...ideas[index].map((part, i) => {
+    if (i % 2 === 0) return part;
+    const formula = document.createElement('span');
+    globalThis.katex.render(part, formula);
+    return formula;
+  }));
+}
 const labels = new Map([
   ['Nat.infinite_setOfPred_prime', 'Infinite set of primes'], ['Nat.exists_infinite_primes', 'Primes above any bound'],
   ['Nat.minFac_prime', 'Least factor is prime'], ['Nat.dvd_factorial', 'Divisors of a factorial'],
@@ -30,7 +45,7 @@ const selectors = [$('#route-a'), $('#route-b')];
 let primeData, primePair;
 function nodeLabel(id) {
   const root = model.roots.indexOf(id);
-  if (root >= 0) return primePair ? routes[primePair[root]][0] : root ? 'Second proof' : 'First proof';
+  if (root >= 0) return proofNames[root];
   return labels.get(id) || (id.length > 23 ? '…' + id.slice(-22) : id);
 }
 const format = n => n.toLocaleString('en');
@@ -47,7 +62,10 @@ function button(text, action) {
   return element;
 }
 function membership(id) {
-  return model.shared.has(id) ? 'Used by both proofs' : model.sides[0].has(id) ? 'Used by the first proof' : 'Used by the second proof';
+  return model.shared.has(id) ? 'Used by both proofs' : proofNames[model.sides[0].has(id) ? 0 : 1] + ' only';
+}
+function category(id) {
+  return model.shared.has(id) ? 'shared' : model.sides[0].has(id) ? 'left-only' : 'right-only';
 }
 function inspect(id) {
   const node = model.nodes.get(id);
@@ -56,6 +74,7 @@ function inspect(id) {
   $('#node-kind').textContent = kinds[node.kind];
   $('#inspector-title').textContent = id;
   $('#membership').textContent = membership(id);
+  $('#membership').className = category(id);
   $('#module').textContent = 'Module ' + node.module;
   $('#statement').textContent = node.statement;
   $('#members').textContent = (node.members || []).map(([name, type]) => name + ' : ' + type).join('\n\n');
@@ -85,6 +104,7 @@ function inspectPath(edge) {
   $('#path-nodes').replaceChildren(...edge.path.map(id => {
     const li = document.createElement('li'); li.append(button(id, () => reveal(id))); return li;
   }));
+  $('#inspector').scrollTop = $('#path-inspector').offsetTop - $('#inspector').offsetTop;
 }
 $('#trace-euclid').addEventListener('click', () => {
   const from = 'PrimeProofs.dirichlet', to = 'Nat.exists_infinite_primes';
@@ -96,34 +116,36 @@ $('#expand-path').addEventListener('click', () => {
   for (const id of pathSelection || []) pinned.add(id);
   rebuild(true);
 });
-function renderGraph(side) {
-  const { visible: ids, edges } = graphs[side];
-  const svg = svgElement('svg', { role: 'group', 'aria-label': side ? 'Second proof dependencies' : 'First proof dependencies' });
+function renderGraph(edges) {
+  const svg = svgElement('svg', { role: 'group', 'aria-label': proofNames.join(' and ') + ' dependencies' });
   const defs = svgElement('defs');
-  const marker = svgElement('marker', { id: 'arrow-' + side, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' });
-  marker.append(svgElement('path', { d: 'M 0 0 L 10 5 L 0 10 z', fill: '#8d9b8a' })); defs.append(marker); svg.append(defs);
+  for (const key of ['left-only', 'shared', 'right-only']) {
+    const marker = svgElement('marker', { id: 'arrow-' + key, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto' });
+    marker.append(svgElement('path', { d: 'M 0 0 L 10 5 L 0 10 z', class: key }));
+    defs.append(marker);
+  }
+  svg.append(defs);
   for (const edge of edges) {
+    const key = category(edge.from);
     const from = placement.positions.get(edge.from), to = placement.positions.get(edge.to);
     const a = { x: to.x, y: to.y + 27 }, b = { x: from.x, y: from.y - 27 };
-    const middle = (a.y + b.y) / 2;
-    const d = 'M' + a.x + ',' + a.y + ' C' + a.x + ',' + middle + ' ' + b.x + ',' + middle + ' ' + b.x + ',' + b.y;
-    const group = svgElement('g', { class: 'edge-group', 'data-from': edge.from, 'data-to': edge.to });
+    const { d, label } = connector(a, b, placement.positions, widths);
+    const group = svgElement('g', { class: 'edge-group ' + key, 'data-from': edge.from, 'data-to': edge.to });
     const hidden = edge.path.length - 2;
     const tooltip = (hidden ? 'Path through ' + hidden + ' hidden declarations' : edge.type === 'type' ? 'Occurs in the declaration type' : 'Occurs in the proof or definition') + '\n' + edge.path.join(' → ');
     group.append(svgElement('title', {}, tooltip));
-    group.append(svgElement('path', { d, class: 'edge ' + edge.type, 'marker-end': 'url(#arrow-' + side + ')' }));
+    group.append(svgElement('path', { d, class: 'edge ' + edge.type, 'marker-end': 'url(#arrow-' + key + ')' }));
     const hit = svgElement('path', { d, class: 'edge-hit', tabindex: 0, role: 'button', 'aria-label': tooltip });
     hit.addEventListener('click', () => inspectPath(edge));
     hit.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); inspectPath(edge); } });
     group.append(hit);
-    if (hidden) group.append(svgElement('text', { x: (a.x + b.x) / 2 + 6, y: middle, class: 'edge-label' }, '+' + hidden));
+    if (hidden) group.append(svgElement('text', { x: label.x + 4, y: label.y, class: 'edge-label' }, '+' + hidden));
     svg.append(group);
   }
-  for (const id of ids) {
+  for (const id of visible) {
     const node = model.nodes.get(id), pos = placement.positions.get(id);
-    const category = model.shared.has(id) ? 'shared' : side ? 'right-only' : 'left-only';
     const root = model.roots.includes(id);
-    const group = svgElement('g', { class: 'node ' + category + ' ' + node.kind + (root ? ' root' : ''), transform: 'translate(' + pos.x + ' ' + pos.y + ')', tabindex: 0, role: 'button', 'aria-label': kinds[node.kind] + ' ' + id + '. ' + membership(id), 'data-id': id });
+    const group = svgElement('g', { class: 'node ' + category(id) + ' ' + node.kind + (root ? ' root' : ''), transform: 'translate(' + pos.x + ' ' + pos.y + ')', tabindex: 0, role: 'button', 'aria-label': kinds[node.kind] + ' ' + id + '. ' + membership(id), 'data-id': id });
     const width = widths.get(id);
     group.append(svgElement('rect', { x: -width / 2, y: -27, width, height: 54, rx: 4 }));
     group.append(svgElement('title', {}, id + '\n' + node.statement));
@@ -135,28 +157,27 @@ function renderGraph(side) {
     group.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(); } });
     svg.append(group);
   }
-  surfaces[side].replaceChildren(svg);
-  $('#count-' + (side ? 'b' : 'a')).textContent = ids.size + ' / ' + model.sides[side].size + ' nodes';
+  surface.replaceChildren(svg);
+  $('#count').textContent = format(visible.size) + ' of ' + format(model.all.size) + ' declarations shown';
 }
 function applyView() {
   if (!view) return;
-  surfaces.forEach(surface => {
-    const svg = surface.querySelector('svg');
-    const width = surface.clientWidth / view.scale, height = surface.clientHeight / view.scale;
-    svg.setAttribute('viewBox', [view.x - width / 2, view.y - height / 2, width, height].join(' '));
-  });
+  const width = surface.clientWidth / view.scale, height = surface.clientHeight / view.scale;
+  surface.querySelector('svg').setAttribute('viewBox', [view.x - width / 2, view.y - height / 2, width, height].join(' '));
 }
 function fit() {
+  if (!placement) return;
   view = {
     x: placement.width / 2, y: placement.height / 2,
-    scale: Math.min(...surfaces.map(surface => Math.min(surface.clientWidth / (placement.width + 30), surface.clientHeight / (placement.height + 30))))
+    scale: Math.min(1.35, surface.clientWidth / placement.width, surface.clientHeight / placement.height)
   };
   applyView();
 }
 function rebuild(refit = true) {
-  const budgets = [12, 28, 200];
+  const budgets = [8, 28, 200];
   visible = new Set([...model.roots, ...pinned]);
   if (primePair) {
+    visible.add('Nat.minFac_prime');
     for (const i of primePair) for (const id of routes[i][2]) if (model.all.has(id)) visible.add(id);
   }
   for (const id of model.ranking) {
@@ -164,13 +185,13 @@ function rebuild(refit = true) {
     if (visible.size >= budgets[detail]) break;
     visible.add(id);
   }
-  graphs = [0, 1].map(side => (primePair ? overview : project)(model, side, visible));
+  const edges = combined(model, visible, visible.size < model.all.size);
   widths = new Map([...visible].map(id => {
     const label = nodeLabel(id);
-    return [id, Math.max(90, label.length * 6.5 + 24, kinds[model.nodes.get(id).kind].length * 5 + 24)];
+    return [id, Math.max(90, label.length * 6.5 + 24, kinds[model.nodes.get(id).kind].length * 6 + 29)];
   }));
-  placement = layout(visible, graphs.flatMap(graph => graph.edges), model.roots, widths, primePair && model.sides);
-  graphs.forEach((_, side) => renderGraph(side));
+  placement = layout(visible, edges, model.roots, widths, model.sides);
+  renderGraph(edges);
   $('#detail').value = detail;
   $('#detail-label').textContent = ['Overview', 'More detail', model.all.size <= 200 ? 'All nodes' : 'Fine detail'][detail];
   if (refit || !view) fit(); else applyView();
@@ -182,8 +203,7 @@ $('#fit').addEventListener('click', fit);
 function zoomBy(factor) {
   if (!model) return;
   view.scale = Math.max(.025, Math.min(3, view.scale * factor));
-  const next = primePair ? (view.scale > 2 ? 2 : view.scale > 1.25 ? 1 : 0)
-    : view.scale > .65 ? 2 : view.scale > .3 ? 1 : 0;
+  const next = view.scale > 2.1 ? 2 : view.scale > 1.4 ? 1 : 0;
   if (next !== detail) {
     if (selection) pinned.add(selection);
     detail = next; rebuild(false);
@@ -194,7 +214,7 @@ function zoomBy(factor) {
 }
 $('#zoom-in').addEventListener('click', () => zoomBy(1.5));
 $('#zoom-out').addEventListener('click', () => zoomBy(1 / 1.5));
-for (const surface of surfaces) {
+{
   let drag;
   surface.addEventListener('wheel', event => {
     if (!model) return;
@@ -216,7 +236,7 @@ for (const surface of surfaces) {
   const stop = () => { drag = null; surface.classList.remove('dragging'); };
   surface.addEventListener('pointerup', stop); surface.addEventListener('pointercancel', stop); surface.addEventListener('lostpointercapture', stop);
 }
-new ResizeObserver(() => { if (model) fit(); }).observe($('.graphs'));
+new ResizeObserver(() => { if (model) fit(); }).observe(surface);
 
 $('#search').addEventListener('input', event => {
   const query = event.target.value.trim().toLowerCase(), results = $('#search-results');
@@ -244,28 +264,23 @@ function show(data, demo = false, pair = null) {
   $('#routes').hidden = $('#prime-sources').hidden = !pair;
   $('#search').value = '';
   $('#search-results').hidden = true;
-  document.querySelectorAll('.examples a').forEach((a, i) => {
-    if ((pair && i === 1) || (demo && i === 0)) a.setAttribute('aria-current', 'page');
+  document.querySelectorAll('.examples a').forEach(a => {
+    if (a.dataset.example === (pair ? 'primes' : demo ? 'addition' : '')) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   });
   pinned = new Set(); detail = 0; selection = null; pathSelection = null; view = null;
   $('#path-inspector').hidden = true;
-  $('#comparison-title').textContent = pair ? 'Infinitude of primes' : demo ? 'Commutativity of addition' : 'Two proofs of the same proposition';
-  $('#proposition').replaceChildren();
-  if (demo || pair) {
-    const tex = pair ? String.raw`\#\{p\in\mathbb N \mid p\text{ is prime}\}=\infty` : $('#proposition').dataset.tex;
-    globalThis.katex.render(tex, $('#proposition'), { throwOnError: true });
-  } else {
-    const code = document.createElement('code'); code.textContent = model.nodes.get(model.roots[0]).statement; $('#proposition').append(code);
-  }
-  model.roots.forEach((id, side) => {
-    $('#root-' + (side ? 'b' : 'a')).textContent = pair ? routes[pair[side]][1] : id;
-    $('#proof-' + (side ? 'b' : 'a')).textContent = pair ? routes[pair[side]][0] : demo ? side ? 'By induction' : 'Using the library' : id.split('.').at(-1);
-  });
-  $('#summary').textContent = format(model.shared.size) + ' shared declarations · ' + format(model.sides[0].size - model.shared.size) + ' first proof only · ' + format(model.sides[1].size - model.shared.size) + ' second proof only';
+  $('#uploaded').hidden = Boolean(pair || demo);
+  $('#proposition').textContent = model.nodes.get(model.roots[0]).statement;
+  proofNames = pair ? pair.map(i => routes[i][0]) : demo ? ['Library', 'Induction'] : ['First proof', 'Second proof'];
+  if (pair) pair.forEach((index, side) => showIdea(side, index));
+  const exclusive = model.sides.map(side => format(side.size - model.shared.size));
+  $('.left-key').textContent = proofNames[0] + ' only · ' + exclusive[0];
+  $('.shared-key').textContent = 'Both proofs · ' + format(model.shared.size);
+  $('.right-key').textContent = proofNames[1] + ' only · ' + exclusive[1];
+  $('#summary').textContent = proofNames.map((name, i) => name + ' uses ' + format(model.sides[i].size) + ' declarations').join(' · ');
   $('#corpus').textContent = 'Importance measured across ' + format(model.corpus.declarations) + ' declarations and ' + format(model.corpus.edges) + ' references in the environment importing ' + model.corpus.label + ' · Lean ' + model.leanVersion + '.';
   if (downloadURL) URL.revokeObjectURL(downloadURL);
-  $('#overlap').textContent = format(model.shared.size) + ' shared declarations';
   $('#download').textContent = pair ? 'Download all four traces (.json.gz)' : 'Download this comparison';
   downloadURL = pair ? null : URL.createObjectURL(new Blob([JSON.stringify(data, (key, value) => key === 'uses' ? undefined : value, 2)], { type: 'application/json' }));
   $('#download').href = downloadURL || 'primes.json.gz';
@@ -304,7 +319,11 @@ async function loadPrimes() {
     show({ ...primeData, roots: pair.map(i => primeData.roots[i]) }, false, pair);
   };
   selectors.forEach((select, i) => {
-    routes.forEach(([label], index) => select.add(new Option(label, index)));
+    routes.forEach(([label, method], index) => {
+      const option = new Option(label, index);
+      option.title = method;
+      select.add(option);
+    });
     select.addEventListener('change', () => {
       const pair = selectors.map(s => Number(s.value));
       if (pair[0] === pair[1]) pair[1 - i] = primePair[i];
@@ -313,7 +332,13 @@ async function loadPrimes() {
   });
   choose([0, 2]);
 }
-const primes = new URLSearchParams(location.search).get('example') === 'primes';
+const primes = new URLSearchParams(location.search).get('example') !== 'addition';
+for (const formula of document.querySelectorAll('[data-tex]')) {
+  globalThis.katex.render(formula.dataset.tex, formula);
+}
+const current = primes ? 'primes' : 'addition';
+$('[data-example="' + current + '"]').setAttribute('aria-current', 'page');
+$('#status').textContent = primes ? 'Loading four proofs of the infinitude of primes…' : 'Loading two proofs of commutativity…';
 (primes ? loadPrimes() : fetch('comparison.json').then(response => { if (!response.ok) throw Error('The comparison could not load.'); return response.json(); }).then(data => { if (!loadRevision) show(data, true); })).catch(error => {
   if (loadRevision) return;
   $('#status').textContent = error.message; $('#status').classList.add('error');

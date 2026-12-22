@@ -1,10 +1,10 @@
 # Proofs
 
-A fourth Math Expo component, published at `/proofs/`. Two graphs show the transitive dependencies of two compiled Lean theorem declarations whose propositions the exporter checks for definitional equality. Selecting a declaration inspects its type, value, module, and direct dependencies. Shared declarations have matching positions and colors. Both panes pan and zoom together.
+A fourth Math Expo component, published at `/proofs/`. One graph shows the transitive dependencies of two compiled Lean theorem declarations whose propositions the exporter checks for definitional equality. Selecting a declaration inspects its type, value, module, and direct dependencies. Shared declarations appear once in green. Gold and blue identify declarations used exclusively by the first and second proof respectively.
 
 Zooming out retains prominent nodes. Importance is the count of distinct declarations referring to a node across the complete imported environment, including references in types and values. Roots and their direct prerequisites receive a display priority bonus. The page reports the imported environment, Lean version, declaration count, and reference count. The example uses Lean core. A Mathlib export measures importance across the Mathlib modules it loads. These counts depend on library coverage and on generated declarations.
 
-Hidden chains become dashed edges. Each edge retains a witness path that can be inspected and revealed. The overview shows 12 nodes, the middle level 28, and fine detail up to 200. Every declaration in the export remains searchable and can be pinned into either view. Mutual dependencies are placed at the same level.
+Hidden chains become dashed edges. Each edge retains a witness path that can be inspected and revealed. The overview shows key steps, the middle level 28, and fine detail up to 200. Every declaration in the export remains searchable and can be pinned into the graph. Mutual dependencies are placed at the same level.
 
 ## Export two proofs
 
@@ -30,7 +30,7 @@ The pinned toolchain is in `lean-toolchain`. Set `LEAN=/absolute/path/to/lean` t
 
 ## Infinitude of primes
 
-Open `?example=primes` to compare any two of four proofs. The checked conclusion in each case is `Set.Infinite {p : ℕ | p.Prime}`. The overview follows a shortest dependency path from the root to each selected mathematical step. The inspector lists all direct dependencies. Every node remains searchable within the selected pair. Counts include the roots and generated declarations.
+Open `/proofs/` or `?example=primes` to compare any two of four proofs. The checked conclusion in each case is `Set.Infinite {p : ℕ | p.Prime}`. The overview follows a shortest dependency path from the root to each selected mathematical step. The inspector lists all direct dependencies. Every node remains searchable within the selected pair. Counts include the roots and generated declarations.
 
 * Euclid uses [Mathlib's factorial proof](https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Prime/Infinite.lean).
 * Euler uses a new Lean argument in `Euler.lean`. A finite Euler product dominates a harmonic partial sum. Summability of prime reciprocals would bound all those products, contradicting divergence of the harmonic series. Mathlib's separate `SumPrimeReciprocals` proof uses Erdős's counting argument.

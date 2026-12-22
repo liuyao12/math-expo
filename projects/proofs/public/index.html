@@ -22,25 +22,32 @@
 </nav>
 </header>
 <main>
-<section class="introduction">
-<p class="eyebrow">Two proofs, one proposition</p>
-<h1>Where do the proofs meet?</h1>
-<nav class="examples" aria-label="Examples"><a href="./">Commutativity of addition</a><a href="?example=primes">Infinitude of primes</a></nav>
-</section>
+<h1>Compare proofs</h1>
+<nav class="examples" aria-label="Choose a proposition">
+<a href="?example=primes" data-example="primes">
+<span>Infinitude of primes</span><small>4 proofs</small>
+<span class="formula" data-tex="\#\{p\in\mathbb N\mid p\text{ is prime}\}=\infty"></span>
+</a>
+<a href="?example=addition" data-example="addition">
+<span>Commutativity of addition</span><small>2 proofs</small>
+<span class="formula" data-tex="\forall m,n\in\mathbb N,\quad m+n=n+m"></span>
+</a>
+</nav>
 <div id="status" role="status" aria-live="polite">Loading the Lean comparison…</div>
 <section id="comparison" hidden aria-label="Proof comparison">
-<div class="theorem">
-<div>
-<h2 id="comparison-title">Commutativity of addition</h2>
-<p id="proposition" class="formula" data-tex="\forall m,n\in\mathbb N,\quad m+n=n+m">
-</p>
-</div>
-<span id="verified" class="verified">Matching propositions · Lean export</span>
+<div id="uploaded" hidden>
+<h2>Two proofs of the same proposition</h2>
+<pre id="proposition"></pre>
 </div>
 <div id="routes" hidden>
+<div class="left-only">
 <label>First proof <select id="route-a"></select></label>
+<p id="idea-a"></p>
+</div>
+<div class="right-only">
 <label>Second proof <select id="route-b"></select></label>
-<span id="overlap"></span>
+<p id="idea-b"></p>
+</div>
 </div>
 <p id="reuse" hidden>Mathlib’s Dirichlet proof uses Euclid’s theorem through a lemma on prime factors. <button type="button" id="trace-euclid">Trace this dependency</button></p>
 <div class="toolbar">
@@ -49,7 +56,7 @@
 <output id="detail-label" for="detail">Overview</output>
 <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
 <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
-<button id="fit" type="button">Fit both</button>
+<button id="fit" type="button">Fit graph</button>
 <span class="tool-separator">
 </span>
 <label class="search-label" for="search">Find a declaration</label>
@@ -58,46 +65,18 @@
 </div>
 </div>
 <div class="legend" aria-label="Graph legend">
-<span class="shared-key">Shared</span>
-<span class="left-key">First proof only</span>
-<span class="right-key">Second proof only</span>
+<span class="left-key"></span>
+<span class="shared-key"></span>
+<span class="right-key"></span>
 <span class="path-key">Path through hidden declarations</span>
 <span class="type-key">Type dependency</span>
 <span class="gesture">Scroll to zoom · drag to pan</span>
 </div>
 <div class="workspace">
-<div class="graphs">
-<section class="proof-panel" aria-labelledby="proof-a">
-<header>
-<div>
-<p class="eyebrow">First proof</p>
-<h3 id="proof-a">
-</h3>
-<p class="root-name" id="root-a">
-</p>
-</div>
-<span class="count" id="count-a">
-</span>
-</header>
-<div class="graph" id="graph-a" aria-label="First proof dependency graph">
-</div>
+<section class="proof-panel" aria-label="Combined proof dependencies">
+<div class="graph" id="graph"></div>
+<div class="count" id="count"></div>
 </section>
-<section class="proof-panel" aria-labelledby="proof-b">
-<header>
-<div>
-<p class="eyebrow">Second proof</p>
-<h3 id="proof-b">
-</h3>
-<p class="root-name" id="root-b">
-</p>
-</div>
-<span class="count" id="count-b">
-</span>
-</header>
-<div class="graph" id="graph-b" aria-label="Second proof dependency graph">
-</div>
-</section>
-</div>
 <aside id="inspector" aria-labelledby="inspector-title">
 <p class="eyebrow" id="node-kind">Declaration</p>
 <h3 id="inspector-title">
@@ -134,7 +113,7 @@
 <p>This displayed edge follows these declarations.</p>
 <ol id="path-nodes">
 </ol>
-<button type="button" id="expand-path">Show this path in both graphs</button>
+<button type="button" id="expand-path">Show this path on the graph</button>
 </section>
 </aside>
 </div>
@@ -145,7 +124,7 @@
 </p>
 <p>Solid arrows connect prerequisites to the declarations that use them. Dashed paths retain intermediate declarations for inspection.</p>
 <a id="download" href="comparison.json" download>Download this comparison</a>
-<p id="prime-sources" hidden>Lean sources · <a href="Primes.lean">Four conclusions</a> · <a href="Euler.lean">Euler product argument</a> · <a href="Furstenberg.lean">Furstenberg topology</a> adapted from <a href="https://github.com/Kazuki-Okamura/Lean4_Furstenberg-proof-of-the-infinitude-of-primes/blob/fc25e20205e42c94dd5772f3d0c150cc2778ee95/Furstenberg_topology.lean">Kazuki Okamura</a> · <a href="https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Prime/Infinite.lean">Euclid</a> · <a href="https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/PrimesInAP.lean">Dirichlet</a>. The graph shows one shortest path to each displayed declaration. The inspector lists every direct dependency. The compressed download contains all four graphs with statements and dependencies. Elaborated terms are omitted for size.</p>
+<p id="prime-sources" hidden>Lean sources · <a href="Primes.lean">Four conclusions</a> · <a href="Euler.lean">Euler product argument</a> · <a href="Furstenberg.lean">Furstenberg topology</a> adapted from <a href="https://github.com/Kazuki-Okamura/Lean4_Furstenberg-proof-of-the-infinitude-of-primes/blob/fc25e20205e42c94dd5772f3d0c150cc2778ee95/Furstenberg_topology.lean">Kazuki Okamura</a> · <a href="https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/Data/Nat/Prime/Infinite.lean">Euclid</a> · <a href="https://github.com/leanprover-community/mathlib4/blob/0df444a360eaa60ab8c11dca51a86af692955474/Mathlib/NumberTheory/LSeries/PrimesInAP.lean">Dirichlet</a>. The overview traces a shortest path from each proof to each displayed prerequisite it uses. The inspector lists every direct dependency. The compressed download contains all four graphs with statements and dependencies. Elaborated terms are omitted for size.</p>
 <p>Lean and Mathlib declaration data, <a href="LEAN-LICENSE">Apache License 2.0</a>.</p>
 </footer>
 </section>
@@ -159,8 +138,8 @@
 <button id="close-help" type="button">Close</button>
 </header>
 <p>The exporter reads two compiled theorem declarations and checks that their propositions are definitionally equal. Edges come from constants occurring in their elaborated proofs and types, followed recursively through definitions, structures, constructors and axioms.</p>
-<p>Zooming out reduces the graph to prominent declarations. Importance uses the number of declarations referring to a node across the entire loaded Lean environment. The proof roots and their immediate prerequisites receive priority for orientation. The corpus and its size appear below the graphs.</p>
-<p>A dashed edge is a path through hidden declarations. Select it to inspect or reveal the path. Selecting a node highlights the same declaration in both graphs.</p>
+<p>Zooming out reduces the graph to prominent declarations. Importance uses the number of declarations referring to a node across the entire loaded Lean environment. The proof roots and their immediate prerequisites receive priority for orientation. The corpus and its size appear below the graph.</p>
+<p>A dashed edge is a path through hidden declarations. Select it to inspect or reveal the path. Each declaration appears once. Gold and blue mark dependencies used by one proof, and green marks those used by both. The legend counts include hidden declarations. Select a node to inspect its statement and dependencies.</p>
 <h3>Compare your proofs</h3>
 <p>Compile both theorem declarations in your Lean project, then run the exporter inside that project’s Lake environment.</p>
 <pre>lake env lean --run ExportProofs.lean MyModule proofA proofB &gt; comparison.json</pre>

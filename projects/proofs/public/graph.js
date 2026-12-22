@@ -68,6 +68,21 @@ export function project(model, side, selected) {
   return { visible, edges };
 }
 
+// Each graph uses Lean declaration names as IDs. A shared source has the same
+// dependencies on either side, so one witness suffices for matching endpoints.
+export function combined(model, selected, sparse = true) {
+  const byPath = new Map();
+  for (const side of [0, 1]) {
+    const graph = (sparse ? overview : project)(model, side, selected);
+    for (const edge of graph.edges) {
+      const key = JSON.stringify([edge.from, edge.to]);
+      const previous = byPath.get(key);
+      if (!previous || previous.path.length > edge.path.length) byPath.set(key, edge);
+    }
+  }
+  return [...byPath.values()];
+}
+
 export function layout(ids, edges, roots, widths = new Map(), sides = null) {
   // Collapse mutual dependencies before assigning levels.
   let next = 0;
@@ -95,33 +110,29 @@ export function layout(ids, edges, roots, widths = new Map(), sides = null) {
     heights.set(index, value);
     return value;
   }
+  // Put the two conclusions at the foot of the diagram unless one uses the other.
+  const levels = new Map([...ids].map(id => [id, height(groupOf.get(id))]));
+  const bottom = Math.max(...levels.values());
+  const used = new Set(edges.map(edge => edge.to));
+  for (const root of roots) if (!used.has(root)) levels.set(root, bottom);
   const rows = new Map();
-  for (const id of ids) {
-    const level = height(groupOf.get(id));
+  for (const [id, level] of levels) {
     if (!rows.has(level)) rows.set(level, []);
     rows.get(level).push(id);
   }
-  // Distinct proofs can use the same horizontal slot for their exclusive nodes.
-  // A shared node always occupies the same coordinates in both panes.
-  const slots = new Map();
-  for (const [level, row] of rows) {
-    row.sort((a, b) => Number(roots.includes(a)) - Number(roots.includes(b)) || a.localeCompare(b));
-    const shared = sides ? row.filter(id => sides.every(side => side.has(id))) : row;
-    const columns = shared.map(id => [id]);
-    if (sides) {
-      const [left, right] = sides.map(side => row.filter(id => side.has(id) && !shared.includes(id)));
-      for (let i = 0; i < Math.max(left.length, right.length); i++) columns.push([left[i], right[i]].filter(Boolean));
-    }
-    slots.set(level, columns.map(ids => ({ ids, width: Math.max(...ids.map(id => widths.get(id) || 164)) })));
-  }
-  const rowWidth = row => row.reduce((sum, slot) => sum + slot.width + 26, -26);
-  const width = Math.max(320, ...[...slots.values()].map(row => rowWidth(row) + 40));
+  const lane = id => sides ? Number(sides[1].has(id)) - Number(sides[0].has(id)) : 0;
+  const rowWidth = row => row.reduce((sum, id) => sum + (widths.get(id) || 164) + 28, -28);
+  const width = Math.max(320, ...[...rows.values()].map(row => rowWidth(row) + 56));
   const positions = new Map();
-  for (const [level, row] of slots) {
-    let cursor = (width - rowWidth(row)) / 2;
-    for (const slot of row) {
-      for (const id of slot.ids) positions.set(id, { x: cursor + slot.width / 2, y: 60 + level * 98 });
-      cursor += slot.width + 26;
+  for (const [level, row] of rows) {
+    row.sort((a, b) => lane(a) - lane(b) || a.localeCompare(b));
+    const spare = width - rowWidth(row);
+    const shift = lane(row[0]) === lane(row.at(-1)) ? lane(row[0]) * spare * .25 : 0;
+    let cursor = spare / 2 + shift;
+    for (const id of row) {
+      const nodeWidth = widths.get(id) || 164;
+      positions.set(id, { x: cursor + nodeWidth / 2, y: 60 + level * 98 });
+      cursor += nodeWidth + 28;
     }
   }
   return { positions, width, height: Math.max(...rows.keys()) * 98 + 120 };
@@ -152,4 +163,35 @@ export function overview(model, side, selected) {
     }
   }
   return { visible, edges };
+}
+
+// Pass through free space in each intervening row. Bend in the gutters so
+// a long arrow never disappears behind an unrelated declaration.
+export function connector(a, b, positions, widths) {
+  const bend = (p, q) => {
+    const y = (p.y + q.y) / 2;
+    return ' C' + p.x + ',' + y + ' ' + q.x + ',' + y + ' ' + q.x + ',' + q.y;
+  };
+  const rows = new Map();
+  for (const [id, pos] of positions) {
+    if (pos.y <= a.y || pos.y >= b.y) continue;
+    const half = widths.get(id) / 2 + 10;
+    if (!rows.has(pos.y)) rows.set(pos.y, []);
+    rows.get(pos.y).push([pos.x - half, pos.x + half]);
+  }
+  let d = 'M' + a.x + ',' + a.y;
+  let prev = a;
+  const label = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  for (const [y, spans] of [...rows].sort(([u], [v]) => u - v)) {
+    const aim = a.x + (b.x - a.x) * (y - a.y) / (b.y - a.y);
+    const block = spans.find(([l, r]) => l < aim && aim < r);
+    const x = block ? (aim < (block[0] + block[1]) / 2 ? block[0] : block[1]) : aim;
+    if (prev === a) {
+      label.x = (x + a.x) / 2;
+      label.y = (a.y + y - 27) / 2;
+    }
+    d += bend(prev, { x, y: y - 27 }) + ' V' + (y + 27);
+    prev = { x, y: y + 27 };
+  }
+  return { d: d + bend(prev, b), label };
 }

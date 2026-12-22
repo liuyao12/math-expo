@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { validateExport, prepare, project, layout, closure, overview } from '../public/graph.js';
+import { validateExport, prepare, project, layout, closure, overview, combined, connector } from '../public/graph.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const data = JSON.parse(readFileSync(path.join(root, 'public/comparison.json'), 'utf8'));
 const model = prepare(validateExport(data));
@@ -33,6 +33,31 @@ for (const side of [0, 1]) {
   assert.equal(full.edges.length, [...model.sides[side]].reduce((n, id) => n + model.nodes.get(id).uses.length, 0));
 }
 assert(projectedPaths > 0);
+function checkCombined(pair, visible) {
+  const edges = combined(pair, visible);
+  assert.equal(new Set(edges.map(e => JSON.stringify([e.from, e.to]))).size, edges.length);
+  const widths = new Map([...visible].map(id => [id, 165]));
+  const chart = layout(visible, edges, pair.roots, widths, pair.sides);
+  assert.equal(chart.positions.size, visible.size);
+  const occupied = new Set();
+  for (const {x, y} of chart.positions.values()) {
+    const slot = [x, y].join(',');
+    assert(!occupied.has(slot));
+    occupied.add(slot);
+  }
+  for (const edge of edges) {
+    for (let i = 1; i < edge.path.length; i++) assert(pair.nodes.get(edge.path[i-1]).uses.includes(edge.path[i]));
+    const a = chart.positions.get(edge.to), b = chart.positions.get(edge.from);
+    const line = connector({ x: a.x, y: a.y + 27 }, { x: b.x, y: b.y - 27 }, chart.positions, widths);
+    assert(!line.d.includes('NaN'));
+  }
+  for (const [i, rootId] of pair.roots.entries()) {
+    const reached = new Set([rootId]);
+    for (const id of reached) for (const edge of edges) if (edge.from === id) reached.add(edge.to);
+    assert.deepEqual(reached, new Set([...visible].filter(id => pair.sides[i].has(id))));
+  }
+}
+checkCombined(model, selected);
 const projections = [0, 1].map(side => project(model, side, selected));
 const drawing = layout(selected, projections.flatMap(g => g.edges), model.roots);
 for (const p of drawing.positions.values()) assert(Number.isFinite(p.x) && Number.isFinite(p.y));
@@ -42,6 +67,8 @@ for (const bad of [{ ...data, sameProposition: false }, { ...data, roots: [data.
 const html = readFileSync(path.join(root, 'dist/index.html'), 'utf8');
 for (const asset of ['comparison.json', 'ExportProofs.lean', 'Comparison.lean', 'app.js', 'graph.js', 'style.css']) readFileSync(path.join(root, 'dist', asset));
 assert(html.includes('Load Lean export'));
+assert(html.includes('data-example="addition"') && html.includes('data-example="primes"'));
+assert.equal(html.match(/class="graph"/g).length, 1);
 assert(!html.includes('http://'));
 console.log('Validated proof closures, shared declarations, real hidden paths, cycles, import rejection, and published assets.');
 
@@ -66,3 +93,11 @@ assert.equal(pathToEuclid[0], roots[3]);
 assert.equal(pathToEuclid.at(-2), "Nat.mem_factoredNumbers'");
 for (let i = 1; i < pathToEuclid.length; i++) assert(nodes.get(pathToEuclid[i - 1]).uses.includes(pathToEuclid[i]));
 console.log('Verified four prime proofs, full dependency counts and the Dirichlet path to Euclid.');
+
+for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) {
+  const pair = { nodes, roots: [roots[i], roots[j]], sides: [traces[i], traces[j]] };
+  const steps = new Set([...pair.roots, 'Nat.minFac_prime', 'Nat.Prime', 'Set.Infinite']);
+  for (const id of pair.roots) for (const dep of nodes.get(id).uses) steps.add(dep);
+  checkCombined(pair, steps);
+}
+console.log('Checked single-graph placement, deduplication and reachability across all proof pairs.');
